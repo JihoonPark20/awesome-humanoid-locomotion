@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **344 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **352 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,20 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-03。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-04。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos](https://arxiv.org/abs/2612.06297) | Related | — | RoboLINE 从自我中心多人类视频中学习交互感知导航：用空间音频接地 3D 实体感知，将朝向活跃说话者的注视预测为定时 Look 控制，同时把说话者朝向与导航解耦，并通过 real-to-sim RL 与重定向将人类动作适配为安全的人形动作；在未见与零样本场景中实现最优的无碰撞到达、路径效率与及时朝向，单 GPU 上以 10 FPS 感知流式运行，注视预测低于 100 ms，每 2 秒动作块耗时 0.45 s。 | [arXiv 2026.12](https://arxiv.org/abs/2612.06297) |
+| [RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model](https://arxiv.org/abs/2612.06159) | Enabling | — | RoboMo 以模态特定的文本特征和分层音乐特征驱动潜空间条件扩散模型，通过动作掩码统一条件生成与预测以支持长时程生成，再将生成动作经运动跟踪器引导的可微机器人世界模型进行推演，并反向传播跟踪误差，将动作分布推向动力学可行区域；文本驱动生成、音乐驱动舞蹈及仿真与真实实验均显示物理可执行性提升。 | [arXiv 2026.12](https://arxiv.org/abs/2612.06159)<br>[项目](https://Robo-Mo.github.io) |
+| [StyleWarp: Phase-Aligned Gait Models for Stylized, Velocity-Controllable Robot Locomotion](https://arxiv.org/abs/2612.06111) | Core | — | StyleWarp 先训练带学习相位扭曲的编码器-解码器步态模型，对齐少量未对齐的步态周期并在连续速度指令上合成运动学参考，再学习以模型潜码为条件的 RL 策略进行跟踪；在三种形态各异的真实机器人上，其参考更合理、速度跟踪比动作混合与对抗式模仿学习更准确，并能仅用少量 100STYLE 步态周期实现仿真人形机器人的风格化速度可控行走。 | [arXiv 2026.12](https://arxiv.org/abs/2612.06111) |
+| [ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loco-Manipulation with Improvised Behaviors](https://arxiv.org/abs/2612.05833) | Related | — | ADLIB 将“做什么”与“如何、何时调整”分离：语言智能体从动作库中选择动作，快速非生成式视觉-语言决策模型则静默地重编辑该动作以适配场景，仅当无法适配时才请求智能体重新思考，且仅用机载 RGB-D、无需任务特定训练；在含移动目标和快速动力学的 15 个仿真任务中成功率达 80.7%（两种近期智能体策略至多 36.7%），并在真实人形机器人上完成抓取摆动的香蕉、爬到桌下取玩具、把瓶子放到人举着的盘子上。 | [arXiv 2026.12](https://arxiv.org/abs/2612.05833) |
+| [Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors](https://arxiv.org/abs/2612.05666) | Enabling | — | Thor2 从由 VR 动作捕捉与双手三轴力传感装置同步采集的动作-力演示中学习力感知全身控制，并在随机手部扰动下与大规模开源动作混合，采用含受限特征空间残差分支的四阶段课程，以及部署时无需手部力传感器即可推断力感知潜变量的状态估计器；在 Unitree G1 上保持空载跟踪保真度，同时将仿真负载跟踪成功率提升到 85.3%（比最佳基线高 7.2 个百分点），零样本迁移到真实有力任务，并将闭环 VLA 推/拉小车成功率最多提升 50 个百分点。 | [arXiv 2026.12](https://arxiv.org/abs/2612.05666) |
+| [Taming First-Order Gradients in Differentiable World Models for Agile Humanoid Control](https://arxiv.org/abs/2612.05318) | Enabling | — | 该论文识别可微世界模型控制中三类耦合的梯度失真来源，并用中位数截断的长时程反传与余弦退火、带单遍 Sobolev 导数对齐的分解式生存-跟踪评论家，以及由消失残差逆动力学先验引导的误差感知优先推演加以解决；在 440 个动作的 29 自由度 Unitree G1 上，以少 2.7-3.1 倍的 GPU 小时达到 SuperMimic 的收敛精度，将最终运动学误差降低 23-34%，在 30% 更新内超过其收敛敏捷精度，并在未见摩擦、载荷与推力扰动下保持低 15-25% 的误差。 | [arXiv 2026.12](https://arxiv.org/abs/2612.05318) |
+| [Zero-Tracker: Enabling Zero-Shot Cross-Embodiment Whole-Body Tracking via Dual-Space Jacobian Transformers](https://arxiv.org/abs/2612.05294) | Enabling | — | Zero-Tracker 用运动-力旋量双空间阻抗-导纳控制替代黑箱关节设定点预测，将解析微分运动学嵌入完全共享的 Transformer，使跨空间交互遵循雅可比前推-回拉对偶并配合运动学 Gramian 预条件；由此在九个解剖锚点上学习可迁移协调，无需目标机体 rollout 或逐机 PD 重调，在 16 个品牌 33 台仿真商用机器人上零样本 SEED-200 成功率达 76.2%，将敏捷 LAFAN-60 成功率从 10.7% 提升近三倍至 30.4%，并将 MPJPE 减半。 | [arXiv 2026.12](https://arxiv.org/abs/2612.05294)<br>[项目](https://zero-tracker.github.io/) |
+| [MotionRelay: Real-Time Generation and Continuous Execution of Long-Horizon Humanoid Motions](https://arxiv.org/abs/2612.05191) | Enabling | — | MotionRelay 在片段边界与指令切换处协调并发的动作生成与全身跟踪，将新生成的片段与推进中的执行时间线同步，同时保留已提交帧；执行对齐中继、可变前缀训练与四步流蒸馏降低了启动延迟和边界不连续，并在实体 Unitree G1 上实现向实时文本指令的平滑过渡以及长达一分钟音乐驱动表演的连续跟踪。 | [arXiv 2026.12](https://arxiv.org/abs/2612.05191) |
 | [EMR: Efficient and High-Fidelity Motion Retargeting for Humanoids and Dexterous Hands](https://arxiv.org/abs/2612.03948) | Enabling | — | EMR 预计算轻量几何代理，构造固定计算预算的紧凑线性化碰撞约束，在单次 CPU 处理中统一求解行走、灵巧操作与全身人-物重定向；在六个数据集上，单 CPU 线程比接触感知基线快 8-600 倍，将足部穿透帧减少 2.5-9.5 个百分点至零，并将灵巧操作的穿透门控接触率比最佳非接触感知基线提高 18-30 个百分点。 | [arXiv 2026.12](https://arxiv.org/abs/2612.03948)<br>[项目](https://rcl-robotics.github.io/emr-project/) |
 | [Beyond Hitting: Learning Diverse Humanoid Badminton Skills with Targeted Return Control](https://arxiv.org/abs/2612.03794) | Related | — | 三个对抗式动作先验分别引导过顶、正手低手和反手低手击球，学习到的选择器在 4.4 m × 4.4 m 拦截工作空间内依据来球状态、指定回球目标和机器人状态选择击球；在真实 24 自由度人形机器人上，与多名人类伙伴实现超过 40 拍的持续对拉，并展现多样击球与敏捷步法。 | [arXiv 2026.12](https://arxiv.org/abs/2612.03794) |
 | [What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid](https://arxiv.org/abs/2612.03747) | Core | — | 在开源 Asimov 1 人形机器人上，作者自行搭建固件与训练流程，并说明哪些仿真到现实的不匹配必须显式建模而非随机化；匹配这些层后，单一策略无需逐机调参即可迁移到三台独立组装的整机，实现能承受踢击、在四种地面上保持稳定的全向行走。 | [arXiv 2026.12](https://arxiv.org/abs/2612.03747)<br>[代码](https://github.com/menloresearch/cyclotron) |

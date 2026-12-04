@@ -4,7 +4,7 @@
 
 ![휴머노이드 보행 티저 이미지](resource/teaser.png)
 
-휴머노이드·이족 이동 기술과 관련 연구 **344편**의 핵심 방법과 결과를 연도별로 정리했습니다.
+휴머노이드·이족 이동 기술과 관련 연구 **352편**의 핵심 방법과 결과를 연도별로 정리했습니다.
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,20 @@
 
 **Scope 분류:** **Core** = 보행·달리기·발 디딤·지형 통과·균형·회복, **Enabling** = 모션 추종·리타기팅·상태 추정·데이터셋·학습/제어 방법론, **Related** = 내비게이션·이동·조작·비보행 이동·휴머노이드 이동을 평가한 범용 로봇 제어. 논문의 모든 실험이 아닌 주된 기여를 기준으로 분류합니다.
 
-확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-03.
+확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-04.
 
 ## 2026
 
 | 논문 | Scope | 학회·저널 | 핵심 한 줄 | 자료 |
 | :--- | :--- | :--- | :--- | :--- |
+| [RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos](https://arxiv.org/abs/2612.06297) | Related | — | RoboLINE은 자기중심 다인간 영상에서 상호작용 인식 내비게이션을 학습한다. 3D 개체 인식 지각을 공간 오디오로 접지해 활성 화자를 향한 시선을 시간 지정 Look 제어로 예측하고, 화자 방향과 내비게이션을 분리하며, real-to-sim RL·리타기팅으로 인간 모션을 안전한 휴머노이드 행동으로 적응한다. 미학습·제로샷 장면에서 무충돌 도달, 경로 효율, 적시 방향 전환에서 최고 성능을 보이고, 단일 GPU로 10 FPS 지각, 100 ms 미만 시선 예측, 2초 행동 청크당 0.45초를 스트리밍한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.06297) |
+| [RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model](https://arxiv.org/abs/2612.06159) | Enabling | — | RoboMo는 모달리티별 텍스트 특징과 계층적 음악 특징으로 잠재 조건 확산 모델을 구동하고, 모션 마스킹으로 조건 생성과 예측을 통합해 장기 모션을 만들며, 생성된 모션을 모션 추적기로 안내되는 미분 가능 로봇 월드 모델로 롤아웃해 추적 오차를 역전파함으로써 모션 분포를 동역학적으로 실행 가능한 영역으로 유도한다. 텍스트 기반 생성, 음악 기반 댄스, 시뮬레이션·실제 실험에서 물리적 실행 가능성이 향상된다. | [arXiv 2026.12](https://arxiv.org/abs/2612.06159)<br>[프로젝트](https://Robo-Mo.github.io) |
+| [StyleWarp: Phase-Aligned Gait Models for Stylized, Velocity-Controllable Robot Locomotion](https://arxiv.org/abs/2612.06111) | Core | — | StyleWarp는 먼저 학습된 위상 워프와 함께 인코더-디코더 보행 모델을 학습해 정렬되지 않은 소수 보행 주기를 정렬하고 연속 속도 명령 전반의 운동학 참조를 합성한 뒤, 모델 잠재 코드에 조건화된 RL 정책으로 이를 추종한다. 형태가 다른 실제 로봇 세 대에서 모션 블렌딩·적대적 모방 학습보다 그럴듯한 참조와 정확한 속도 추종을 보이고, 100STYLE의 소수 보행 주기만으로 시뮬레이션 휴머노이드의 스타일화된 속도 제어 보행을 가능하게 한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.06111) |
+| [ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loco-Manipulation with Improvised Behaviors](https://arxiv.org/abs/2612.05833) | Related | — | ADLIB은 무엇을 할지와 어떻게·언제 바꿀지를 분리한다. 언어 에이전트가 라이브러리에서 모션을 고르고, 빠른 비생성 비전-언어 결정 모델이 장면에 맞게 모션을 조용히 재편집하며 맞출 수 없을 때만 에이전트에 재고를 요청한다. 온보드 RGB-D만 쓰고 과제별 학습이 없다. 이동 표적·빠른 동역학이 있는 15개 시뮬레이션 과제에서 80.7% 성공(최근 에이전트 정책 최대 36.7%)하고, 실제 휴머노이드로 흔들리는 바나나 낚아채기, 탁자 밑 기어가기, 사람이 든 접시에 병 놓기를 수행한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.05833) |
+| [Thor2: Force-Aware Humanoid Whole-Body Control from Aligned Motion-Force Priors](https://arxiv.org/abs/2612.05666) | Enabling | — | Thor2는 VR 모션캡처와 양손 3축 힘 센싱 리그로 수집한 동기화 모션-힘 시연에서 힘 인식 전신 제어를 학습하고, 무작위 손 교란 아래 대규모 공개 모션과 혼합하며, 경계형 특징 공간 잔차 브랜치와 배포 시 손 힘 센서 없이 힘 인식 잠재를 추론하는 상태 추정기를 갖춘 4단계 커리큘럼을 사용한다. Unitree G1에서 무부하 추종 충실도를 유지하면서 시뮬레이션 부하 추종 성공률을 85.3%(최선 베이스라인 대비 7.2%p)로 높이고, 실제 힘 과제에 제로샷 전이되며, 폐루프 VLA 카트 밀기·당기기를 최대 50%p 개선한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.05666) |
+| [Taming First-Order Gradients in Differentiable World Models for Agile Humanoid Control](https://arxiv.org/abs/2612.05318) | Enabling | — | 이 논문은 미분 가능 월드 모델 제어의 세 가지 결합된 그래디언트 왜곡 원인을 규명하고, 중앙값 상한 장기 역전파·코사인 어닐링, 단일 패스 소볼레프 미분 정렬을 갖춘 분해 생존-추적 크리틱, 소멸 잔차 역동역학 프라이어로 부트스트랩한 오차 인식 우선순위 롤아웃으로 해결한다. 440개 모션의 29-DoF Unitree G1에서 SuperMimic의 수렴 정확도를 2.7~3.1배 적은 GPU-시간에 달성하고, 최종 운동학 오차를 23~34% 줄이며, 업데이트 30% 이내에 수렴 민첩 정확도를 넘고, 미학습 마찰·부하·밀기 교란에서 15~25% 낮은 오차를 유지한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.05318) |
+| [Zero-Tracker: Enabling Zero-Shot Cross-Embodiment Whole-Body Tracking via Dual-Space Jacobian Transformers](https://arxiv.org/abs/2612.05294) | Enabling | — | Zero-Tracker는 블랙박스 관절 설정점 예측을 모션-렌치 이중 공간 임피던스-어드미턴스 제어로 대체하고, 해석적 미분 운동학을 완전 공유 Transformer에 내장해 공간 간 상호작용이 운동학 그라미안 전처리와 함께 야코비안 푸시포워드-풀백 이중성을 따르게 한다. 목표 기체 롤아웃이나 로봇별 PD 재튜닝 없이 9개 해부학적 앵커의 전이 가능한 협응을 학습하며, 16개 브랜드 33개 상용 휴머노이드에서 제로샷 SEED-200 성공률 76.2%, 민첩 LAFAN-60 성공률을 10.7%→30.4%로 약 3배, MPJPE를 절반으로 줄인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.05294)<br>[프로젝트](https://zero-tracker.github.io/) |
+| [MotionRelay: Real-Time Generation and Continuous Execution of Long-Horizon Humanoid Motions](https://arxiv.org/abs/2612.05191) | Enabling | — | MotionRelay는 세그먼트 경계와 명령 전환 전반에서 동시 모션 생성과 전신 추적을 조정해, 새로 생성된 세그먼트를 커밋된 프레임을 보존하면서 진행 중인 실행 타임라인에 동기화한다. 실행 정렬 릴레이, 가변 접두사 학습, 4단계 흐름 증류가 시작 지연과 경계 불연속을 줄이며, 실제 Unitree G1에서 실시간 텍스트 명령에 매끄럽게 전환하고 1분 길이 음악 기반 공연을 끊김 없이 추적한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.05191) |
 | [EMR: Efficient and High-Fidelity Motion Retargeting for Humanoids and Dexterous Hands](https://arxiv.org/abs/2612.03948) | Enabling | — | EMR은 가벼운 기하 프록시를 미리 계산해 고정 연산 예산의 선형화 충돌 제약으로 만들고, 보행·정교 조작·전신 인간-물체 리타기팅을 CPU 한 번의 패스로 해결한다. 6개 데이터셋에서 단일 CPU 스레드로 접촉 인식 베이스라인보다 8~600배 빠르고, 발 관통 프레임을 2.5~9.5%p 줄여 0으로 만들며, 정교 조작의 관통 게이트 접촉률을 최선의 접촉 비인식 베이스라인보다 18~30%p 높인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.03948)<br>[프로젝트](https://rcl-robotics.github.io/emr-project/) |
 | [Beyond Hitting: Learning Diverse Humanoid Badminton Skills with Targeted Return Control](https://arxiv.org/abs/2612.03794) | Related | — | 세 개의 적대적 모션 프라이어가 오버헤드·언더핸드 포핸드·언더핸드 백핸드 타격을 유도하고, 학습된 선택기가 4.4 m × 4.4 m 인터셉션 작업공간 안에서 셔틀 상태·지정 리턴 목표·로봇 상태로 타격을 고른다. 실제 24-DoF 휴머노이드에서 여러 인간 파트너와 40타 이상의 지속 랠리를 다양한 타법과 민첩한 풋워크로 수행한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.03794) |
 | [What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid](https://arxiv.org/abs/2612.03747) | Core | — | 오픈소스 Asimov 1 휴머노이드에서 펌웨어와 학습 파이프라인을 직접 만들어, 어떤 sim-to-real 불일치를 무작위화가 아니라 명시적으로 모델링해야 하는지 정리한다. 이 층들을 맞추자 단일 정책이 로봇별 튜닝 없이 독립 조립된 세 대로 전이되어, 킥을 견디고 네 가지 바닥에서 안정적인 전방향 보행을 보인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.03747)<br>[코드](https://github.com/menloresearch/cyclotron) |
