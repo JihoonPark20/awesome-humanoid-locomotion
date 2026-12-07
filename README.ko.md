@@ -4,7 +4,7 @@
 
 ![휴머노이드 보행 티저 이미지](resource/teaser.png)
 
-휴머노이드·이족 이동 기술과 관련 연구 **352편**의 핵심 방법과 결과를 연도별로 정리했습니다.
+휴머노이드·이족 이동 기술과 관련 연구 **356편**의 핵심 방법과 결과를 연도별로 정리했습니다.
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -18,6 +18,10 @@
 
 | 논문 | Scope | 학회·저널 | 핵심 한 줄 | 자료 |
 | :--- | :--- | :--- | :--- | :--- |
+| [AgentHOI: A Promptable Agentic Framework for Robust Humanoid-Object Interaction](https://arxiv.org/abs/2612.07435) | Related | — | AgentHOI는 신체·물체 상태를 공유 잠재 공간에 임베딩하고 고유수용감각·물체 자세로 보상·목표·모션 프롬프트를 따르는 휴머노이드 상호작용 행동 파운데이션 모델과, 측정된 잠재 행동과 새 보상 프롬프트를 상태 피드백 프로그램으로 조합하고 시행 결과로 개선해 성공 시 영구 기술 라이브러리에 저장하는 에이전트를 결합한다. 상자 집기·운반·밀기·차기에서 최근 상호작용 제어기 네 개를 앞서고, 사전 정의 기술 없이 네 과제에서 홀드아웃 성공률 79.0%(단계 보상 프로그램 69.9%)를 달성하며, 실제 휴머노이드로 선반 배치·장기 운반·댄스·실패 복구를 시연한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.07435)<br>[프로젝트](https://agenthoi.github.io/) |
+| [Beyond Motion Priors: Adversarial Force Priors for Generalizable Humanoid Parkour](https://arxiv.org/abs/2612.07133) | Core | — | 적대적 힘 프라이어(AFP)는 단일 리타기팅 파쿠르 시연을 물리 시뮬레이션에서 재생해 얻은 전신 접촉력·신체 가속도로 상호작용 프라이어를 학습해 운동학 모션 프라이어를 보완하고, 두 개의 장애물 조건 판별기가 상보적 적대 보상을 제공한다. 고유수용감각·깊이·속도 명령만 쓰는 단일 비주오모터 정책이 보행과 파쿠르 사이를 자율 전환하며, 높이 70~130 cm·요 각도 ±30도 의 네 경계 조건에서 실제 20회 시도 중 95% 성공률을 달성한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.07133) |
+| [CURRY: A Vision-Conditioned Residual Learning Framework for Agile Whole-Body Loco-Manipulation](https://arxiv.org/abs/2612.06923) | Related | — | CURRY는 안정적인 고유수용감각 기저 정책을 유지하고 민첩 전신 로코-매니퓰레이션에 필요한 시각 의존 보정만 학습한다. 물체 없는 기저 정책이 참조 모션을 추종하고, 물체 인식 교사가 특권 물체 상태로 상호작용을 학습하며, 매칭된 상태에서 두 정책의 행동 차이가 고유수용감각·자기중심 깊이로부터 잔차 정책을 지도한다. 224×224 깊이로 50 Hz로 동작하고 실제 Unitree G1에서 집기-놓기·잡기-던지기를 배치하며, 세 과제에서 성공률과 학습 효율이 강한 베이스라인을 앞선다. | [arXiv 2026.12](https://arxiv.org/abs/2612.06923) |
+| [Ψ0.1: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation](https://arxiv.org/abs/2612.06431) | Related | — | Ψ0.1은 실행을 이끄는 미래 이미지를 예측하는 시간 조건 이미지 월드 모델과, 그 미래 이미지에 조건화하도록 재활용되어 행동 공간의 플래너로 작동하는 VLA를 결합하고, 행동을 전신 제어기로 실시간 스트리밍한다. 최대 5분의 자율 장기 로코-매니퓰레이션을 가능하게 하며, 실제 7개 과제에서 새로운 장면 성공률 25%, 교차 과제 전환 진행률 43%로 최강 베이스라인을 앞선다. | [arXiv 2026.12](https://arxiv.org/abs/2612.06431) |
 | [RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos](https://arxiv.org/abs/2612.06297) | Related | — | RoboLINE은 자기중심 다인간 영상에서 상호작용 인식 내비게이션을 학습한다. 3D 개체 인식 지각을 공간 오디오로 접지해 활성 화자를 향한 시선을 시간 지정 Look 제어로 예측하고, 화자 방향과 내비게이션을 분리하며, real-to-sim RL·리타기팅으로 인간 모션을 안전한 휴머노이드 행동으로 적응한다. 미학습·제로샷 장면에서 무충돌 도달, 경로 효율, 적시 방향 전환에서 최고 성능을 보이고, 단일 GPU로 10 FPS 지각, 100 ms 미만 시선 예측, 2초 행동 청크당 0.45초를 스트리밍한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.06297) |
 | [RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model](https://arxiv.org/abs/2612.06159) | Enabling | — | RoboMo는 모달리티별 텍스트 특징과 계층적 음악 특징으로 잠재 조건 확산 모델을 구동하고, 모션 마스킹으로 조건 생성과 예측을 통합해 장기 모션을 만들며, 생성된 모션을 모션 추적기로 안내되는 미분 가능 로봇 월드 모델로 롤아웃해 추적 오차를 역전파함으로써 모션 분포를 동역학적으로 실행 가능한 영역으로 유도한다. 텍스트 기반 생성, 음악 기반 댄스, 시뮬레이션·실제 실험에서 물리적 실행 가능성이 향상된다. | [arXiv 2026.12](https://arxiv.org/abs/2612.06159)<br>[프로젝트](https://Robo-Mo.github.io) |
 | [StyleWarp: Phase-Aligned Gait Models for Stylized, Velocity-Controllable Robot Locomotion](https://arxiv.org/abs/2612.06111) | Core | — | StyleWarp는 먼저 학습된 위상 워프와 함께 인코더-디코더 보행 모델을 학습해 정렬되지 않은 소수 보행 주기를 정렬하고 연속 속도 명령 전반의 운동학 참조를 합성한 뒤, 모델 잠재 코드에 조건화된 RL 정책으로 이를 추종한다. 형태가 다른 실제 로봇 세 대에서 모션 블렌딩·적대적 모방 학습보다 그럴듯한 참조와 정확한 속도 추종을 보이고, 100STYLE의 소수 보행 주기만으로 시뮬레이션 휴머노이드의 스타일화된 속도 제어 보행을 가능하게 한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.06111) |

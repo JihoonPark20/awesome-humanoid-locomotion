@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **352 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **356 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -18,6 +18,10 @@
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [AgentHOI: A Promptable Agentic Framework for Robust Humanoid-Object Interaction](https://arxiv.org/abs/2612.07435) | Related | — | AgentHOI 将人形交互行为基础模型（在共享潜空间嵌入身体与物体状态，并仅凭本体感觉与物体位姿遵循奖励、目标与动作提示）与一个智能体结合，后者把测得的潜行为与新奖励提示组合为状态反馈程序、依据试验结果改进，并将通过标准的技能存入持久技能库；在搬箱、搬运、推与踢上优于四个近期交互控制器，在四个无预定义技能任务上留出成功率 79.0%（分阶段奖励程序为 69.9%），并在真实人形机器人上演示货架放置、长时程搬运、舞蹈与失败恢复。 | [arXiv 2026.12](https://arxiv.org/abs/2612.07435)<br>[项目](https://agenthoi.github.io/) |
+| [Beyond Motion Priors: Adversarial Force Priors for Generalizable Humanoid Parkour](https://arxiv.org/abs/2612.07133) | Core | — | 对抗式力先验（AFP）通过在物理仿真中重放单条重定向跑酷演示，获取全身接触力与身体加速度以学习交互先验，补充运动学动作先验，并由两个障碍条件判别器提供互补的对抗奖励；单一视觉运动策略仅用本体感觉、深度与速度指令即可在行走与跑酷间自主切换，在障碍高度 70-130 cm、偏航角达 ±30 度的四种边界条件下，真实世界 20 次试验成功率达 95%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.07133) |
+| [CURRY: A Vision-Conditioned Residual Learning Framework for Agile Whole-Body Loco-Manipulation](https://arxiv.org/abs/2612.06923) | Related | — | CURRY 保留稳定的本体感觉基础策略，仅学习敏捷全身移动操作所需的视觉相关修正：无物体基础策略跟踪参考动作，物体感知教师用特权物体状态学习交互，二者在匹配状态下的动作差异监督一个由本体感觉与自我中心深度预测修正的残差策略；它以 224×224 深度在 50 Hz 运行，在真实 Unitree G1 上部署抓放与接掷，并在抓放、接掷和运球上于成功率与训练效率上超过强基线。 | [arXiv 2026.12](https://arxiv.org/abs/2612.06923) |
+| [Ψ0.1: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation](https://arxiv.org/abs/2612.06431) | Related | — | Ψ0.1 将预测未来图像以引导执行的时间条件图像世界模型，与一个被改造为以该未来图像为条件、在动作空间充当规划器的 VLA 结合，并将动作实时流式传输给全身控制器；它支持长达五分钟的自主长时程移动操作，在七个真实任务上于新场景成功率超出最强基线 25%、跨任务切换任务进度超出 43%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.06431) |
 | [RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos](https://arxiv.org/abs/2612.06297) | Related | — | RoboLINE 从自我中心多人类视频中学习交互感知导航：用空间音频接地 3D 实体感知，将朝向活跃说话者的注视预测为定时 Look 控制，同时把说话者朝向与导航解耦，并通过 real-to-sim RL 与重定向将人类动作适配为安全的人形动作；在未见与零样本场景中实现最优的无碰撞到达、路径效率与及时朝向，单 GPU 上以 10 FPS 感知流式运行，注视预测低于 100 ms，每 2 秒动作块耗时 0.45 s。 | [arXiv 2026.12](https://arxiv.org/abs/2612.06297) |
 | [RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model](https://arxiv.org/abs/2612.06159) | Enabling | — | RoboMo 以模态特定的文本特征和分层音乐特征驱动潜空间条件扩散模型，通过动作掩码统一条件生成与预测以支持长时程生成，再将生成动作经运动跟踪器引导的可微机器人世界模型进行推演，并反向传播跟踪误差，将动作分布推向动力学可行区域；文本驱动生成、音乐驱动舞蹈及仿真与真实实验均显示物理可执行性提升。 | [arXiv 2026.12](https://arxiv.org/abs/2612.06159)<br>[项目](https://Robo-Mo.github.io) |
 | [StyleWarp: Phase-Aligned Gait Models for Stylized, Velocity-Controllable Robot Locomotion](https://arxiv.org/abs/2612.06111) | Core | — | StyleWarp 先训练带学习相位扭曲的编码器-解码器步态模型，对齐少量未对齐的步态周期并在连续速度指令上合成运动学参考，再学习以模型潜码为条件的 RL 策略进行跟踪；在三种形态各异的真实机器人上，其参考更合理、速度跟踪比动作混合与对抗式模仿学习更准确，并能仅用少量 100STYLE 步态周期实现仿真人形机器人的风格化速度可控行走。 | [arXiv 2026.12](https://arxiv.org/abs/2612.06111) |
