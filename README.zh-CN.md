@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **356 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **367 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,23 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-04。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-07。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World](https://arxiv.org/abs/2612.11498) | Enabling | — | Humanoid World 用 LiDAR 与 3D 高斯泼溅重建 50 个真实住宅、酒店、餐厅与办公场景，由编码智能体构建覆盖刚体、关节、可变形、颗粒与液体的 1K 个物理验证资产并生成演示，为多种人形机器人提供 100 个任务并支持场景内、跨场景与仿真到现实划分；代表性模仿、VLA 与世界-动作策略在长时程执行和灵巧操作上仍吃力，真实 Unitree G1 上仿真策略可零样本迁移到基础交互，而长时程任务需少量真实数据微调。 | [arXiv 2026.12](https://arxiv.org/abs/2612.11498) |
+| [Learning Natural Humanoid Locomotion across Morphologies: From Whole-Body Walking to Perceptive Stair Traversal](https://arxiv.org/abs/2612.11355) | Core | — | 在长臂 Booster T1 上，全身 RL 策略在三圈试验中将平均绝对机械功率较官方控制器降低 41.2%、扭矩变化率 RMS 降低 29.5%；五台人形机器人的运输成本研究表明，仅最小化能量并不会产生类人摆臂。交互网格重定向与速度索引参考动作带来更少下蹲、更对称的步态，并以约少 65% 的步数达到奖励平台；将基于高度图的感知楼梯策略与行走策略混合，使 T1 在仿真中可登上高达 25 cm 的台阶。 | [arXiv 2026.12](https://arxiv.org/abs/2612.11355) |
+| [OneExo: From One Demonstration to Generalizable Humanoid Loco-Manipulation with Exocentric Imagination](https://arxiv.org/abs/2612.10940) | Related | — | OneExo 是 real-to-sim-to-real 框架，仅凭每个任务一次真实纯操作演示，利用结合 3D 高斯泼溅与物理的共享数字孪生合成全局移动轨迹并稠密增强物体交互，同时从渲染的全身姿态学习身体锚定的外部视角表示；在四个任务上合成 3,200 余条演示，仅用该合成数据微调的 GR00T-N1.7 零样本迁移到实体 Unitree G1，比用有限真实数据训练的策略高 17.5%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.10940) |
+| [WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention](https://arxiv.org/abs/2612.10741) | Related | — | WE-Dream 是 16B 参数的人形世界-动作基础模型，通过潜动作预训练从最多 1 万小时自我中心人类视频迁移经验，并用路由注意力实现不生成未来视频的纯动作推理；在新建的九任务房间级真实机器人基准上，其在分布内、新物体/位置/背景、未见技能组合三种划分上分别比最强外部基线高 42.2、51.7、65.0 个百分点，并在 FP8 量化下于单张 RTX 5090 上以约 260 ms 延迟和 30 Hz 连续全身动作流运行 16B 策略。 | [arXiv 2026.12](https://arxiv.org/abs/2612.10741) |
+| [EMBODY: From Egocentric Human Demonstrations to Whole-Body Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.10702) | Enabling | — | EMBODY 将单段自我中心视频转化为刚体与关节物体的物理可信灵巧全身移动操作：它以真实尺度重建人、物体与交互，由智能体赋予合理的物理参数并修复碰撞几何，直至仿真测试在扭矩限制内通过，并用解耦的采样式轨迹优化（先手部后全身）适配动作；它完成了 Aria Gen 2 的三个任务（近期流程一个也未完成），解耦使 HUMOTO 的 40 次中完成数从 19 提升到 38，并在真实 G1 上完成推车任务。 | [arXiv 2026.12](https://arxiv.org/abs/2612.10702) |
+| [MuscleMan: Safe Humanoid Whole-Body Dexterous Loco-Manipulation of Heavy Objects](https://arxiv.org/abs/2612.10181) | Related | — | MuscleMan 在双流策略中融合分别预训练的全身与灵巧手先验，在经精化以满足扭矩与估计电机热限制的约束感知参考动作上微调，并用逐步控制屏障滤波器或拉格朗日热成本上界考虑每个电机温度；在未改装的 Unitree G1 与 Dex3-1 手上，它完成 20.4 kg 杠铃挺举、搬运 14.2 kg 梯子、运送 19.5 kg 手推车并推动 315 kg 托盘车，均远超厂商额定载荷。 | [arXiv 2026.12](https://arxiv.org/abs/2612.10181)<br>[项目](https://muscleman-robot.github.io) |
+| [SParseToBody: Automated Loco-Manipulation Generation via Agentic Sparse Whole-Body Control](https://arxiv.org/abs/2612.09664) | Related | — | SParseToBody 利用许多移动操作任务只需六个语义关键点（双手、骨盆、躯干朝向、双脚）沿可行 3D 曲线并保持关节接触即可完成的特点，将双足平衡交给冻结的 50 Hz 稀疏全身控制器，从而无需手臂或腿部 IK；前沿多模态智能体用 DSL 规划关键点曲线与五指协同，编译器将其适配到四种人形机器人，系统覆盖六大层级 22 个任务，从四种人形上单机 52/52 到双机交换及最多 12 台无跌倒团队验证。 | [arXiv 2026.12](https://arxiv.org/abs/2612.09664) |
+| [PhysBridge: Learning Humanoid Skill Transitions to Target Motion States](https://arxiv.org/abs/2612.09024) | Enabling | — | PhysBridge 从仿真执行结果学习流匹配桥接生成器，与物理跟踪器交替训练，用成功执行的桥接训练，并将失败重标为实际到达状态、用目标进入相位前的动作修复成功稀疏的桥接；在 Unitree G1 仿真中，跳跃进入转场成功率达 87.0%（基线至多 12%，奖励加权微调 50.3%），在另一仿真器中依然有效，并在实体 G1 上完成包括跳跃在内的多样转场。 | [arXiv 2026.12](https://arxiv.org/abs/2612.09024) |
+| [Learning What Rewards Cannot Teach: A Ball-Conditioned Motion Prior for Humanoid Racket Sports](https://arxiv.org/abs/2612.08939) | Related | — | BaMP 从比赛视频重建 3D 球轨迹并与重定向人体动作对齐，学习依赖来球的击球模式，使同时以身体与球状态为条件的先验能依据来球选择击球并调整挥拍时机以引导下游 RL；新建的覆盖网球、乒乓球、羽毛球和匹克球并按难度分层的仿真基准显示，BaMP 在四项运动中均取得最高任务分，且无需手工规则即可依据球状态切换正手与反手。 | [arXiv 2026.12](https://arxiv.org/abs/2612.08939) |
+| [Vision-Based Punch Evasion and Rapid Stance Recovery for Humanoid Boxing Defense](https://arxiv.org/abs/2612.08611) | Related | — | 该工作将完整的闪避-恢复动作建模为单一到达-规避问题，无参考动作的端到端视觉运动策略将本体感觉与自我中心手套深度映射为全身关节目标，并用逐步缩短来拳接触时间的课程训练；仿真中对刺拳、直拳和勾拳的闪避与恢复成功率达 96.8%，在成功率和恢复速度上优于动作先验与惩罚式基线，零样本部署到 Unitree G1 时可对 76% 的人类来拳完成闪避与恢复，接触时间短至 0.37 s。 | [arXiv 2026.12](https://arxiv.org/abs/2612.08611) |
+| [BeyondContact: Function-Aware Retargeting of Human-Object Interactions to Humanoids and New Objects](https://arxiv.org/abs/2612.08389) | Enabling | — | BeyondContact 用功能感知重定向替代几何重定向：LLM 与物理分析为每个接触赋予功能与重要性，功能决定接触在新物体上的位置、重要性决定哪些接触让步，接触优先的全身优化负责实现并验证这些接触、补全缺失动作；在七个数据集上它保持 97% 的接触并在 90% 上实现其功能，而近期重定向器至多 25%，跟踪其动作的策略最常完成任务，且真实人形机器人可执行重定向后的动作。 | [arXiv 2026.12](https://arxiv.org/abs/2612.08389) |
 | [AgentHOI: A Promptable Agentic Framework for Robust Humanoid-Object Interaction](https://arxiv.org/abs/2612.07435) | Related | — | AgentHOI 将人形交互行为基础模型（在共享潜空间嵌入身体与物体状态，并仅凭本体感觉与物体位姿遵循奖励、目标与动作提示）与一个智能体结合，后者把测得的潜行为与新奖励提示组合为状态反馈程序、依据试验结果改进，并将通过标准的技能存入持久技能库；在搬箱、搬运、推与踢上优于四个近期交互控制器，在四个无预定义技能任务上留出成功率 79.0%（分阶段奖励程序为 69.9%），并在真实人形机器人上演示货架放置、长时程搬运、舞蹈与失败恢复。 | [arXiv 2026.12](https://arxiv.org/abs/2612.07435)<br>[项目](https://agenthoi.github.io/) |
 | [Beyond Motion Priors: Adversarial Force Priors for Generalizable Humanoid Parkour](https://arxiv.org/abs/2612.07133) | Core | — | 对抗式力先验（AFP）通过在物理仿真中重放单条重定向跑酷演示，获取全身接触力与身体加速度以学习交互先验，补充运动学动作先验，并由两个障碍条件判别器提供互补的对抗奖励；单一视觉运动策略仅用本体感觉、深度与速度指令即可在行走与跑酷间自主切换，在障碍高度 70-130 cm、偏航角达 ±30 度的四种边界条件下，真实世界 20 次试验成功率达 95%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.07133) |
 | [CURRY: A Vision-Conditioned Residual Learning Framework for Agile Whole-Body Loco-Manipulation](https://arxiv.org/abs/2612.06923) | Related | — | CURRY 保留稳定的本体感觉基础策略，仅学习敏捷全身移动操作所需的视觉相关修正：无物体基础策略跟踪参考动作，物体感知教师用特权物体状态学习交互，二者在匹配状态下的动作差异监督一个由本体感觉与自我中心深度预测修正的残差策略；它以 224×224 深度在 50 Hz 运行，在真实 Unitree G1 上部署抓放与接掷，并在抓放、接掷和运球上于成功率与训练效率上超过强基线。 | [arXiv 2026.12](https://arxiv.org/abs/2612.06923) |
