@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **367 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **376 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,21 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-07。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-08。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [Motion Atlas: Zero-Shot Humanoid Control via Execution-Aware Graph Search](https://arxiv.org/abs/2612.12968) | Enabling | — | Motion Atlas 将可在单 GPU 上端到端训练、无需蒸馏的可提示控制器与执行感知搜索结合，从当前状态预测一秒结果并校准转场风险；测试时图搜索规划通向目标动作的可靠路径，在论文奖励上超过 BFM-Zero（89% 对其最佳潜变量 69%），在手腕到达与推力鲁棒性上超过四专家蒸馏的 Metatron，执行预测将行走-到达回报提升 4.1 倍、地板恢复提升到 68-91%、转场失败降低 4.7 倍，并展示 Unitree G1 部署。 | [arXiv 2026.12](https://arxiv.org/abs/2612.12968) |
+| [Forget-Me-Not: Long-horizon Visual Memory for Humanoid Control with Large-Scale Reinforcement Learning](https://arxiv.org/abs/2612.12774) | Enabling | — | Forget-Me-Not 通过对过去观测编码做注意力、以注意力分数而非 FIFO 管理记忆、用里程计估计位姿标记条目以降低跟踪漂移，并用高度与特权预测辅助头塑造表示，为 RL 策略提供长时程视觉记忆；在前置深度相机的 Unitree G1 上，它能走过踏脚石、等待后沿已不可见的石返回或搬运遮挡视野的箱子，在杂乱环境中前后避障地跟踪轨迹，并将长达 10 分钟参考链的水平跟踪漂移显著降低。 | [arXiv 2026.12](https://arxiv.org/abs/2612.12774) |
+| [Motion2Force: Motion-Conditioned Interaction-Force Augmentation for Humanoid Whole-Body Control](https://arxiv.org/abs/2612.12764) | Enabling | — | Motion2Force 由质心线/角动量平衡、足部支撑约束与手臂交互力矩预算导出相位相关的双手力可行集，再采样相邻步变化受限的时间耦合力轨迹，并按相位与参考动作配对用于模仿训练，无需显式物体模型；仿真中各任务策略在所测载荷下均 20/20 成功，在 35 kg 的 Unitree G1 上每任务单一策略可推 57-130 kg、拉 73-168 kg、双手搬运 4 kg 箱子并在行走与参考跟踪的同时举持最多 10 kg。 | [arXiv 2026.12](https://arxiv.org/abs/2612.12764) |
+| [MimicPhys: Execution-Aware Video Motion Capture for Humanoids with a Differentiable World Model](https://arxiv.org/abs/2612.12622) | Enabling | — | MimicPhys 用可微世界模型预测固定控制器在视频参考目标下产生的动作，并将姿态与平衡损失经控制器和世界模型反传到视频生成器输出层，同一损失还训练即插即用适配器 RefHead 以适配外部生成器导出的 G1 动作；在 451 条留出 AIST++ 舞蹈片段上取得 8.438 cm 骨盆局部连杆误差（比最佳基线低 6.1%）且跌倒最少，RefHead 还降低了全部八个外部生成器的关节角与局部连杆位置误差。 | [arXiv 2026.12](https://arxiv.org/abs/2612.12622) |
+| [HU2NUT: Human-Aware Humanoid Navigation Over Uneven Terrain via Hierarchical Deep Reinforcement Learning](https://arxiv.org/abs/2612.12609) | Related | — | HU2NUT 采用两阶段分层深度 RL：由特权地形信息与人类动作基元引导的低层模仿教师蒸馏出仅用本体感觉的学生，而直接在序列 LiDAR 扫描上训练的高层导航策略随后结合学生状态，在不平整且有人类活动的环境中对全身人形机器人训练；基准测试与 Unitree G1 硬件实验验证了不平整地形上人类感知导航的仿真到现实迁移。 | [arXiv 2026.12](https://arxiv.org/abs/2612.12609) |
+| [Contact as a Unified World-Model Interface for Humanoid Whole-Body Interaction](https://arxiv.org/abs/2612.12429) | Enabling | — | ContactWM 用成对接触 token 表示环境：在每个想象状态，可微几何查询在机器人连杆、物体与场景间寻找最近表面对，并将接近但尚未接触的表面也编码为 token，使世界模型能在碰撞前预判接触，并让策略梯度穿过接近几何，统一覆盖地形、静态场景与可移动物体；在 OmniRetarget 平台攀爬上跟踪成功率达 56.0%（足/骨盆间隙为 38.6%，省略几何为 3.5%），在相同仿真步数下于完整 OmniRetarget 训练集取得 80.3% 成功率，而 PPO 为 26.4%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.12429) |
+| [AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing](https://arxiv.org/abs/2612.12289) | Enabling | — | AgentMimic 通过直接编辑权重，将在一个机体上预训练的人形跟踪策略迁移到新的人形机器人，无需梯度训练、原始数据或训练流程；它用四个前沿 LLM 智能体构成闭环，检查网络、研究其特征如何控制动作、生成结构化编辑，并在控制延迟与随机物理下进行压力测试；它将 Unitree G1 上的 SONIC 与 SuperMimic 迁移到形态、尺度与动力学差异很大的 H2，并在真实 H2 实验中验证更多机体。 | [arXiv 2026.12](https://arxiv.org/abs/2612.12289)<br>[项目](https://agentmimic.github.io/) |
+| [Scalable Simulation of Humanoid Walking on Sand with Learned Contact](https://arxiv.org/abs/2612.12146) | Core | — | Neural Sand Contact（NeSC）在训练中用学习到的接触代理替代 MPM 粒子，更新地形高程图、预测足部各元素沿运动方向可承受的最大力并施加最大耗散力；相较拟合 MPM 的阻力理论，其力预测误差几乎减半（归一化 RMSE 32.1% 对 60.7%），使在平面沙地训练的人形策略零样本迁移到平坦、斜坡与未见不平整地形的完整 MPM 沙床而不跌倒，速度跟踪与移动斑块 MPM 相当（89-96% 对 85-90%），在倾角达 20 度的真实沙地上行走，并将训练加速 60 倍（120 降至 2 GPU 小时）。 | [arXiv 2026.12](https://arxiv.org/abs/2612.12146) |
+| [HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks](https://arxiv.org/abs/2612.11989) | Enabling | — | HumanoidDojo 是依据实际工作流程设计的人形移动操作基准，包含四个真实仿真环境、三个难度等级的 40 个主任务，4 个使用 20 自由度手的全身灵巧任务、8 个触觉反馈任务和 4 个真实任务，并提供分阶段进度评估；对代表性 VLA、世界-动作与智能体策略的基准测试揭示了长时程执行、全身协调、灵巧性与触觉利用方面的局限。 | [arXiv 2026.12](https://arxiv.org/abs/2612.11989) |
 | [Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World](https://arxiv.org/abs/2612.11498) | Enabling | — | Humanoid World 用 LiDAR 与 3D 高斯泼溅重建 50 个真实住宅、酒店、餐厅与办公场景，由编码智能体构建覆盖刚体、关节、可变形、颗粒与液体的 1K 个物理验证资产并生成演示，为多种人形机器人提供 100 个任务并支持场景内、跨场景与仿真到现实划分；代表性模仿、VLA 与世界-动作策略在长时程执行和灵巧操作上仍吃力，真实 Unitree G1 上仿真策略可零样本迁移到基础交互，而长时程任务需少量真实数据微调。 | [arXiv 2026.12](https://arxiv.org/abs/2612.11498) |
 | [Learning Natural Humanoid Locomotion across Morphologies: From Whole-Body Walking to Perceptive Stair Traversal](https://arxiv.org/abs/2612.11355) | Core | — | 在长臂 Booster T1 上，全身 RL 策略在三圈试验中将平均绝对机械功率较官方控制器降低 41.2%、扭矩变化率 RMS 降低 29.5%；五台人形机器人的运输成本研究表明，仅最小化能量并不会产生类人摆臂。交互网格重定向与速度索引参考动作带来更少下蹲、更对称的步态，并以约少 65% 的步数达到奖励平台；将基于高度图的感知楼梯策略与行走策略混合，使 T1 在仿真中可登上高达 25 cm 的台阶。 | [arXiv 2026.12](https://arxiv.org/abs/2612.11355) |
 | [OneExo: From One Demonstration to Generalizable Humanoid Loco-Manipulation with Exocentric Imagination](https://arxiv.org/abs/2612.10940) | Related | — | OneExo 是 real-to-sim-to-real 框架，仅凭每个任务一次真实纯操作演示，利用结合 3D 高斯泼溅与物理的共享数字孪生合成全局移动轨迹并稠密增强物体交互，同时从渲染的全身姿态学习身体锚定的外部视角表示；在四个任务上合成 3,200 余条演示，仅用该合成数据微调的 GR00T-N1.7 零样本迁移到实体 Unitree G1，比用有限真实数据训练的策略高 17.5%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.10940) |
