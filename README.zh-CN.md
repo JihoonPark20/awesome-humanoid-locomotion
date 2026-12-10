@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **376 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **380 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,16 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-08。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-09。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze](https://arxiv.org/abs/2612.15247) | Core | — | LoNG 在单一策略、单一训练阶段中学习行走、导航与注视，无需人类动作参考、教师策略或预训练模块：用稠密稳定性通道与稀疏导航通道分别拥有评论家和时域来分离时间尺度，从不对路径做规定的目标奖励学习导航，并把注视视为在随头部运动重投影的高度网格上、由自监督事后先验引导的动作；在含障碍与迷宫的地形上达到 80.9% 的目标，而共享时域基线至多 20.2%，单一策略在真实机器人上可上楼梯、绕开障碍并到达 20 m 以上的目标。 | [arXiv 2026.12](https://arxiv.org/abs/2612.15247) |
+| [From a Rider's Manual to Riding Like a Pro: Skill-Retaining Reinforcement Learning for a Humanoid on a Self-Balancing Wheel](https://arxiv.org/abs/2612.14151) | Related | — | 将骑乘自平衡轮建模为基于骑手手册（目标与失败谓词、安全集与符号规则）的约束技能学习，Earned-Authority Apprenticeship 逐级赋予残差策略高于手册先验的权限，只有新回合能认证既有技能时才保留检查点，从而以至少 1-δ 的概率保持这些技能；MuJoCo 实践中，原本无法完成转弯的先验变为转弯成功率至少 87%、多边形 90% 的骑手，免重训加入的导航层将留出迷宫与公园成功率从 17% 提升到 91%，骑手保持专业蹲姿的四分之一并在 10 个多边形中无跌倒完成 9 个。 | [arXiv 2026.12](https://arxiv.org/abs/2612.14151)<br>[项目](https://aliarb.github.io/humanoid-ride/) |
+| [SoLO: Single-lookahead Latent Humanoid cOntroller for Robust Trajectory Tracking](https://arxiv.org/abs/2612.14127) | Core | — | SoLO 是冻结潜技能先验上的中层控制器，其全部指令是相对人形机器人的单个前视位置，因此加速、转向与恢复由策略学习而非指定，并用以标定多项式将指令速度映射到前视距离，使同一控制器无需重训即可作为速度跟踪器；借助稀疏到达目标奖励与参考状态初始化，在 50 条 2-5 m/s 赛道基准上取得 0.20 m 平均横向误差与 90.6% 完成率（稠密窗口 PACER：0.46 m、78.9%），在 0.5-7 m/s 下于 1 m 走廊内复现 1,300 条真实篮球运动员轨迹中的 96%，消融表明更丰富的窗口或稠密奖励会降低高速跟踪性能。 | [arXiv 2026.12](https://arxiv.org/abs/2612.14127) |
+| [Proprioceptive Generalist Humanoid Skateboarding Trick Lines Distilled from Reference-Free Specialist RL Trick Policies](https://arxiv.org/abs/2612.13867) | Related | — | 一条无参考流程用状态机与接触阶段奖励训练 ollie、kickflip、pop shove-it 和 manual 的专家 RL 策略，再用行为克隆与 DAgger 蒸馏为因果 Transformer 本体感觉通才，以完成连续的滑板花式线路；在高保真 MuJoCo 中于 Unitree G1 上演示花式与线路，并在不同历史窗口下将通才与 history-MLP 及顺序专家参考比较。 | [arXiv 2026.12](https://arxiv.org/abs/2612.13867) |
 | [Motion Atlas: Zero-Shot Humanoid Control via Execution-Aware Graph Search](https://arxiv.org/abs/2612.12968) | Enabling | — | Motion Atlas 将可在单 GPU 上端到端训练、无需蒸馏的可提示控制器与执行感知搜索结合，从当前状态预测一秒结果并校准转场风险；测试时图搜索规划通向目标动作的可靠路径，在论文奖励上超过 BFM-Zero（89% 对其最佳潜变量 69%），在手腕到达与推力鲁棒性上超过四专家蒸馏的 Metatron，执行预测将行走-到达回报提升 4.1 倍、地板恢复提升到 68-91%、转场失败降低 4.7 倍，并展示 Unitree G1 部署。 | [arXiv 2026.12](https://arxiv.org/abs/2612.12968) |
 | [Forget-Me-Not: Long-horizon Visual Memory for Humanoid Control with Large-Scale Reinforcement Learning](https://arxiv.org/abs/2612.12774) | Enabling | — | Forget-Me-Not 通过对过去观测编码做注意力、以注意力分数而非 FIFO 管理记忆、用里程计估计位姿标记条目以降低跟踪漂移，并用高度与特权预测辅助头塑造表示，为 RL 策略提供长时程视觉记忆；在前置深度相机的 Unitree G1 上，它能走过踏脚石、等待后沿已不可见的石返回或搬运遮挡视野的箱子，在杂乱环境中前后避障地跟踪轨迹，并将长达 10 分钟参考链的水平跟踪漂移显著降低。 | [arXiv 2026.12](https://arxiv.org/abs/2612.12774) |
 | [Motion2Force: Motion-Conditioned Interaction-Force Augmentation for Humanoid Whole-Body Control](https://arxiv.org/abs/2612.12764) | Enabling | — | Motion2Force 由质心线/角动量平衡、足部支撑约束与手臂交互力矩预算导出相位相关的双手力可行集，再采样相邻步变化受限的时间耦合力轨迹，并按相位与参考动作配对用于模仿训练，无需显式物体模型；仿真中各任务策略在所测载荷下均 20/20 成功，在 35 kg 的 Unitree G1 上每任务单一策略可推 57-130 kg、拉 73-168 kg、双手搬运 4 kg 箱子并在行走与参考跟踪的同时举持最多 10 kg。 | [arXiv 2026.12](https://arxiv.org/abs/2612.12764) |

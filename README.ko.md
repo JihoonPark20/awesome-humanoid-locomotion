@@ -4,7 +4,7 @@
 
 ![휴머노이드 보행 티저 이미지](resource/teaser.png)
 
-휴머노이드·이족 이동 기술과 관련 연구 **376편**의 핵심 방법과 결과를 연도별로 정리했습니다.
+휴머노이드·이족 이동 기술과 관련 연구 **380편**의 핵심 방법과 결과를 연도별로 정리했습니다.
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,16 @@
 
 **Scope 분류:** **Core** = 보행·달리기·발 디딤·지형 통과·균형·회복, **Enabling** = 모션 추종·리타기팅·상태 추정·데이터셋·학습/제어 방법론, **Related** = 내비게이션·이동·조작·비보행 이동·휴머노이드 이동을 평가한 범용 로봇 제어. 논문의 모든 실험이 아닌 주된 기여를 기준으로 분류합니다.
 
-확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-08.
+확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-09.
 
 ## 2026
 
 | 논문 | Scope | 학회·저널 | 핵심 한 줄 | 자료 |
 | :--- | :--- | :--- | :--- | :--- |
+| [LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze](https://arxiv.org/abs/2612.15247) | Core | — | LoNG은 인간 모션 참조·교사 정책·사전학습 모듈 없이 하나의 정책과 한 번의 학습 단계로 보행·내비게이션·시선을 학습한다. 조밀 안정성 채널과 희소 내비게이션 채널이 각자의 크리틱·지평을 갖도록 시간 스케일을 분리하고, 경로를 지정하지 않는 목표 보상으로 내비게이션을 학습하며, 시선을 머리 이동에 맞춰 재투영된 높이 그리드 위의 자기지도 사후(hindsight) 안내 행동으로 다룬다. 장애물·미로 지형에서 목표의 80.9%에 도달(공유 지평 베이스라인 최대 20.2%)하고, 실제 로봇에서 단일 정책이 계단을 오르고 장애물을 우회하며 20 m 이상 목표에 도달한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.15247) |
+| [From a Rider's Manual to Riding Like a Pro: Skill-Retaining Reinforcement Learning for a Humanoid on a Self-Balancing Wheel](https://arxiv.org/abs/2612.14151) | Related | — | 자기 균형 휠 탑승을 목표·실패 술어, 안전 집합, 부호 규칙으로 된 라이더 매뉴얼 기반의 제약 스킬 학습으로 정식화하고, Earned-Authority Apprenticeship이 잔차 정책에 매뉴얼 기반 프라이어보다 높은 권한을 한 단계씩 부여하며 새 에피소드가 이전 스킬을 인증할 때만 체크포인트를 보존해 확률 1-δ 이상으로 유지한다. MuJoCo 실습에서 회전을 전혀 못 하던 프라이어가 회전 87%·폴리곤 90% 이상 성공의 라이더가 되고, 재학습 없이 추가한 내비게이션 층이 홀드아웃 미로·공원 성공률을 17%→91%로 높이며, 프로 웅크림의 1/4을 유지해 10개 폴리곤 중 9개를 낙상 없이 완주한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.14151)<br>[프로젝트](https://aliarb.github.io/humanoid-ride/) |
+| [SoLO: Single-lookahead Latent Humanoid cOntroller for Robust Trajectory Tracking](https://arxiv.org/abs/2612.14127) | Core | — | SoLO는 입력 전체가 휴머노이드 기준 단일 전방 주시 위치인 동결 잠재 스킬 프라이어 위의 중간 제어기로, 가속·회전·회복을 지정하지 않고 학습하며, 명령 속도에서 주시 거리로 가는 보정된 다항 매핑으로 재학습 없이 속도 추종기로 변환된다. 희소 목표 도달 보상과 참조 상태 초기화로 50개 코스·2~5 m/s 벤치마크에서 평균 횡방향 오차 0.20 m·완주율 90.6%(조밀 윈도 PACER 0.46 m·78.9%)를 달성하고, 실제 농구 선수 궤적 1,300개를 0.5~7 m/s에서 1 m 회랑 내 96% 재현하며, 더 풍부한 윈도나 조밀 보상이 고속 추종을 악화시킴을 소거 실험으로 보인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.14127) |
+| [Proprioceptive Generalist Humanoid Skateboarding Trick Lines Distilled from Reference-Free Specialist RL Trick Policies](https://arxiv.org/abs/2612.13867) | Related | — | 참조 모션 없는 파이프라인이 상태 머신과 접촉 단계 보상으로 올리·킥플립·팝 쇼브잇·매뉴얼 전문가 RL 정책을 학습한 뒤, 행동 복제·DAgger로 인과 트랜스포머 고유수용감각 제너럴리스트에 증류해 연속 스케이트보드 트릭 라인을 수행한다. 고충실도 MuJoCo에서 Unitree G1으로 트릭과 트릭 라인을 시연하고, 제너럴리스트를 여러 이력 윈도의 history-MLP·순차 전문가 참조와 비교한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.13867) |
 | [Motion Atlas: Zero-Shot Humanoid Control via Execution-Aware Graph Search](https://arxiv.org/abs/2612.12968) | Enabling | — | Motion Atlas는 한 GPU에서 증류 없이 종단간 학습한 프롬프트 가능 제어기를, 현재 상태에서 1초 결과를 예측하고 전이 위험을 보정하는 실행 인식 탐색과 결합한다. 테스트 시 그래프 탐색이 목표 모션까지 신뢰 경로를 계획해 BFM-Zero를 논문 보상에서 앞서고(89% 대 최선 잠재 69%), 손목 도달·밀기 견고성에서 4전문가 증류 Metatron을 능가하며, 실행 예측이 보행-도달 수익을 4.1배, 바닥 복구를 68~91%로 높이고 전이 실패를 4.7배 줄이며 Unitree G1 배포를 보인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.12968) |
 | [Forget-Me-Not: Long-horizon Visual Memory for Humanoid Control with Large-Scale Reinforcement Learning](https://arxiv.org/abs/2612.12774) | Enabling | — | Forget-Me-Not은 과거 관측 인코딩에 어텐션하고 FIFO가 아닌 어텐션 점수 기반으로 메모리를 관리하며, 오도미터로 추정한 자세로 각 항목을 태깅해 추적 드리프트를 줄이고, 높이·특권 예측 보조 헤드로 표현을 형성해 RL 정책에 장기 시각 기억을 부여한다. 전방 깊이 카메라 Unitree G1으로 징검다리를 건넌 뒤 기다렸다가 이제 보이지 않는 돌로 돌아오거나 시야를 가리는 상자를 운반하고, 혼잡 환경에서 앞뒤 장애물을 피하며 궤적을 따르고, 10분 참조 체인에서 수평 추적 드리프트를 크게 줄인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.12774) |
 | [Motion2Force: Motion-Conditioned Interaction-Force Augmentation for Humanoid Whole-Body Control](https://arxiv.org/abs/2612.12764) | Enabling | — | Motion2Force는 질량중심 선·각운동량 균형, 발 지지 제약, 팔 상호작용 토크 예산으로 위상 의존 양손 힘 실행 가능 집합을 유도한 뒤, 스텝 간 변화가 제한된 시간 결합 힘 궤적을 샘플링해 위상별로 참조 모션과 짝지어 모방 학습에 쓰며, 명시적 물체 모델이 필요 없다. 시뮬레이션의 각 과제 정책이 모든 시험 하중에서 20회 모두 성공하고, 35 kg Unitree G1에서 과제당 단일 정책이 57~130 kg 밀기, 73~168 kg 당기기, 4 kg 상자 양손 운반, 최대 10 kg 들기를 보행·참조 추종과 함께 수행한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.12764) |
