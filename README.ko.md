@@ -4,7 +4,7 @@
 
 ![휴머노이드 보행 티저 이미지](resource/teaser.png)
 
-휴머노이드·이족 이동 기술과 관련 연구 **380편**의 핵심 방법과 결과를 연도별로 정리했습니다.
+휴머노이드·이족 이동 기술과 관련 연구 **386편**의 핵심 방법과 결과를 연도별로 정리했습니다.
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,18 @@
 
 **Scope 분류:** **Core** = 보행·달리기·발 디딤·지형 통과·균형·회복, **Enabling** = 모션 추종·리타기팅·상태 추정·데이터셋·학습/제어 방법론, **Related** = 내비게이션·이동·조작·비보행 이동·휴머노이드 이동을 평가한 범용 로봇 제어. 논문의 모든 실험이 아닌 주된 기여를 기준으로 분류합니다.
 
-확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-09.
+확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-10.
 
 ## 2026
 
 | 논문 | Scope | 학회·저널 | 핵심 한 줄 | 자료 |
 | :--- | :--- | :--- | :--- | :--- |
+| [CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids](https://arxiv.org/abs/2612.17317) | Enabling | — | CanonMimic은 관측·행동·신체 설명을 휴머노이드 간 물리적 의미가 일관된 정준 인터페이스로 매핑해 행동 스케일·기준 좌표계·기본 자세 같은 임의 규약과 실제 동역학 차이를 분리하고, 절차적 신체 생성과 미분 가능 월드 모델로 학습한 형태 조건 정책을 결합한다. 16개 미학습 휴머노이드에서 제로샷 추종 성공률 94.4%로, 같은 신체로 학습한 형태 조건 베이스라인 69.9%를 크게 앞선다. | [arXiv 2026.12](https://arxiv.org/abs/2612.17317) |
+| [BriLL: Bridging the Perception Gap in LiDAR Height Maps for Humanoid Locomotion](https://arxiv.org/abs/2612.16671) | Core | — | BriLL은 지도 평균을 빼 균일 수직 오프셋을 제거하고 높이맵과 고유수용 이력을 융합하는 인코더를 학습하며 디코더가 잡음 없는 지도를 복원하는 높이 기준 불변 지형 표현과, 트레드 구조 완성·고주파 자세 정렬로 지도를 개선하는 온보드 매핑 파이프라인을 결합한다. 시뮬레이션에서 다섯 지형 클래스 평균 성공률이 이상적 지도 참조에 근접하고, 단일 정책이 풀사이즈 휴머노이드에 제로샷 배포되어 다양한 지형과 물웅덩이·야간 저조도에서도 안정적으로 보행한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.16671) |
+| [TrackBack: Improving Humanoid Motion Executability via Closed-Loop Execution Feedback](https://arxiv.org/abs/2612.16392) | Enabling | — | TrackBack은 미분 가능 월드 모델을 통해 폐루프 추적 동역학을 역전파하고 추정 루트 궤적을 고정한 채 관절 명령만 단일 순전파로 정제해, 단안 영상 기반 휴머노이드 참조 모션을 물리적으로 실행 가능하게 만드는 경량 모듈이다. 실제 영상 벤치마크·비RGB 로봇 모션·미학습 제어기로의 제로샷 전이에서 최소 자세 비용과 밀리초 정제 지연으로 우수한 성능을 보이며, 미세한 참조 관절 편집만으로 실행 루트 추적과 전역 경로 정확도가 크게 향상됨을 보인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.16392) |
+| [Reflexshield: force-estimated action blending for compliant humanoid control](https://arxiv.org/abs/2612.16264) | Enabling | — | Reflexshield는 동결된 로코-모션 정책에 학습 안전 층을 더해, 고유수용 이력에서 7차원 상호작용 신호를 추정하고 관절별 행동 권한 계수를 예측해 명목 행동을 동역학적으로 완화된 목표와 블렌딩한다. 몸통 힘 채널은 매달림 동안 하체 권한을 줄이고 해제 후 명목 제어를 복원하며, 독립 손 힘 채널은 가해진 힘 방향으로 팔을 양보시킨다. 시뮬레이션·하드웨어에서 하체 완화, 해제 후 복구, 명령된 컴플라이언스 수준에 비례하는 팔 변위를 보이며 명목 정책 미세조정이 필요 없다. | [arXiv 2026.12](https://arxiv.org/abs/2612.16264) |
+| [Emelia: An Exploration-Mastery-Distillation Loop for Generalizable Humanoid Locomanipulation](https://arxiv.org/abs/2612.16207) | Related | — | Emelia는 목적지만 지정하는 정책과 로봇 실행 가능 참조 라이브러리를 자기 개선 루프로 함께 구축한다. 탐색 정책이 희소 목표를 시도하고 결과·과정 검사를 통과한 실행이 라이브러리에 들어가며, 숙달 정책이 참조를 폐루프로 연습하고 DAgger가 그 피드백을 탐색기로 증류한다. 강화된 과정 검사는 보행 퇴화를 막고 확산 월드-액션 탐색기는 분포 외 발견을 가속한다. 651개 시연에서 3라운드로 커버리지 32%→100%, OOD 성공률 52.9%→77.9%를 달성하고, 확장 라이브러리에서 증류한 정책이 Unitree G1 6개 과제 128회 중 122회 낙상 없이 성공한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.16207)<br>[프로젝트](https://nangongyeee.github.io/Emelia/) |
+| [BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy](https://arxiv.org/abs/2612.16041) | Related | — | BodyHarness는 과제 관련 물체를 찾고 명령을 하위 목표로 분해하며 장면에 근거한 인자로 모터 전문가를 호출하는 사전학습 VLM과, 사전학습 생성 제어기 백본을 공유하고 미분 가능 월드 모델에서 학습한 경량 과제별 어댑터로 기술을 배우는 모터 전문가를 결합한다. 월드 모델이 모션을 미리 보여 VLM이 행동 전에 모터 토큰을 수정하게 한다. 시뮬레이션 벤치마크 96.7%, 실제 과제 85% 성공률을 보이며 모터 전문가 학습에 A800 100 GPU-시간만 쓴다. | [arXiv 2026.12](https://arxiv.org/abs/2612.16041) |
 | [LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze](https://arxiv.org/abs/2612.15247) | Core | — | LoNG은 인간 모션 참조·교사 정책·사전학습 모듈 없이 하나의 정책과 한 번의 학습 단계로 보행·내비게이션·시선을 학습한다. 조밀 안정성 채널과 희소 내비게이션 채널이 각자의 크리틱·지평을 갖도록 시간 스케일을 분리하고, 경로를 지정하지 않는 목표 보상으로 내비게이션을 학습하며, 시선을 머리 이동에 맞춰 재투영된 높이 그리드 위의 자기지도 사후(hindsight) 안내 행동으로 다룬다. 장애물·미로 지형에서 목표의 80.9%에 도달(공유 지평 베이스라인 최대 20.2%)하고, 실제 로봇에서 단일 정책이 계단을 오르고 장애물을 우회하며 20 m 이상 목표에 도달한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.15247) |
 | [From a Rider's Manual to Riding Like a Pro: Skill-Retaining Reinforcement Learning for a Humanoid on a Self-Balancing Wheel](https://arxiv.org/abs/2612.14151) | Related | — | 자기 균형 휠 탑승을 목표·실패 술어, 안전 집합, 부호 규칙으로 된 라이더 매뉴얼 기반의 제약 스킬 학습으로 정식화하고, Earned-Authority Apprenticeship이 잔차 정책에 매뉴얼 기반 프라이어보다 높은 권한을 한 단계씩 부여하며 새 에피소드가 이전 스킬을 인증할 때만 체크포인트를 보존해 확률 1-δ 이상으로 유지한다. MuJoCo 실습에서 회전을 전혀 못 하던 프라이어가 회전 87%·폴리곤 90% 이상 성공의 라이더가 되고, 재학습 없이 추가한 내비게이션 층이 홀드아웃 미로·공원 성공률을 17%→91%로 높이며, 프로 웅크림의 1/4을 유지해 10개 폴리곤 중 9개를 낙상 없이 완주한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.14151)<br>[프로젝트](https://aliarb.github.io/humanoid-ride/) |
 | [SoLO: Single-lookahead Latent Humanoid cOntroller for Robust Trajectory Tracking](https://arxiv.org/abs/2612.14127) | Core | — | SoLO는 입력 전체가 휴머노이드 기준 단일 전방 주시 위치인 동결 잠재 스킬 프라이어 위의 중간 제어기로, 가속·회전·회복을 지정하지 않고 학습하며, 명령 속도에서 주시 거리로 가는 보정된 다항 매핑으로 재학습 없이 속도 추종기로 변환된다. 희소 목표 도달 보상과 참조 상태 초기화로 50개 코스·2~5 m/s 벤치마크에서 평균 횡방향 오차 0.20 m·완주율 90.6%(조밀 윈도 PACER 0.46 m·78.9%)를 달성하고, 실제 농구 선수 궤적 1,300개를 0.5~7 m/s에서 1 m 회랑 내 96% 재현하며, 더 풍부한 윈도나 조밀 보상이 고속 추종을 악화시킴을 소거 실험으로 보인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.14127) |

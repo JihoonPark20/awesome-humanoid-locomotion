@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **380 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **386 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,18 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-09。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-10。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids](https://arxiv.org/abs/2612.17317) | Enabling | — | CanonMimic 将观测、动作与身体描述映射到规范接口，使各量在人形机器人间具有一致的物理含义，从而把动作缩放、参考坐标系与默认姿态等任意约定与真实动力学差异分离，并结合程序化身体生成与通过可微世界模型训练的形态条件策略；在 16 台未见人形机器人上零样本跟踪成功率达 94.4%，而用相同身体训练的形态条件基线为 69.9%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.17317) |
+| [BriLL: Bridging the Perception Gap in LiDAR Height Maps for Humanoid Locomotion](https://arxiv.org/abs/2612.16671) | Core | — | BriLL 将高度参考不变的地形表示（减去地图均值以消除整体垂直偏移，训练编码器融合高度图与本体感觉历史、解码器重建无噪声地图）与机载建图流程（补全踏面结构并进行高频位姿对齐）结合；仿真中在五类地形上的平均成功率接近理想地图参考，单一策略零样本部署到全尺寸人形机器人，可稳定穿越多样地形，并在水洼与夜间低光下可靠行走。 | [arXiv 2026.12](https://arxiv.org/abs/2612.16671) |
+| [TrackBack: Improving Humanoid Motion Executability via Closed-Loop Execution Feedback](https://arxiv.org/abs/2612.16392) | Enabling | — | TrackBack 是轻量精化模块，通过可微世界模型反传闭环跟踪动力学，在单次前向中固定估计根轨迹、仅精化关节指令，使单目视频的人形参考动作具备物理可执行性；在真实视频基准、非 RGB 机器人动作及向未见控制器的零样本迁移上，它以极小姿态代价和毫秒级精化延迟取得优异表现，表明仅细微的参考关节编辑就能显著改善执行根跟踪与全局路径精度。 | [arXiv 2026.12](https://arxiv.org/abs/2612.16392) |
+| [Reflexshield: force-estimated action blending for compliant humanoid control](https://arxiv.org/abs/2612.16264) | Enabling | — | Reflexshield 为冻结的移动策略增加学习式安全层，从本体感觉历史估计七维交互信号并预测逐关节动作权限系数，将名义动作与动力学松弛目标混合；躯干力通道在悬吊时降低下体权限并在释放后恢复名义控制，独立手部力通道使手臂沿施力方向让步。仿真与硬件显示下体软化、释放后恢复，以及随指令柔顺度增大而增大的手臂位移，且无需微调名义策略。 | [arXiv 2026.12](https://arxiv.org/abs/2612.16264) |
+| [Emelia: An Exploration-Mastery-Distillation Loop for Generalizable Humanoid Locomanipulation](https://arxiv.org/abs/2612.16207) | Related | — | Emelia 以自我改进循环联合构建仅指定目的地的策略与其机器人可执行参考库：探索策略尝试稀疏目标，通过结果与过程检查的执行进入参考库，掌握策略闭环排练参考，DAgger 将反馈蒸馏回探索器，收紧的过程检查防止步态退化，扩散世界-动作探索器加速分布外发现；从 651 条演示出发，三轮将覆盖从 32% 扩展到 100%、分布外成功率从 52.9% 提升到 77.9%，由扩展参考库蒸馏的策略在 Unitree G1 六个任务 128 次试验中零跌倒成功 122 次。 | [arXiv 2026.12](https://arxiv.org/abs/2612.16207)<br>[项目](https://nangongyeee.github.io/Emelia/) |
+| [BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy](https://arxiv.org/abs/2612.16041) | Related | — | BodyHarness 将预训练 VLM（识别任务相关物体、把指令分解为子目标并以场景接地参数调用运动专家）与共享预训练生成控制器骨干、通过轻量任务适配器在可微世界模型中学习技能的运动专家结合，世界模型还预演动作以便 VLM 在行动前修正运动 token；在仿真基准上成功率达 96.7%、真实任务达 85%，且训练运动专家仅需 100 A800 GPU 小时。 | [arXiv 2026.12](https://arxiv.org/abs/2612.16041) |
 | [LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze](https://arxiv.org/abs/2612.15247) | Core | — | LoNG 在单一策略、单一训练阶段中学习行走、导航与注视，无需人类动作参考、教师策略或预训练模块：用稠密稳定性通道与稀疏导航通道分别拥有评论家和时域来分离时间尺度，从不对路径做规定的目标奖励学习导航，并把注视视为在随头部运动重投影的高度网格上、由自监督事后先验引导的动作；在含障碍与迷宫的地形上达到 80.9% 的目标，而共享时域基线至多 20.2%，单一策略在真实机器人上可上楼梯、绕开障碍并到达 20 m 以上的目标。 | [arXiv 2026.12](https://arxiv.org/abs/2612.15247) |
 | [From a Rider's Manual to Riding Like a Pro: Skill-Retaining Reinforcement Learning for a Humanoid on a Self-Balancing Wheel](https://arxiv.org/abs/2612.14151) | Related | — | 将骑乘自平衡轮建模为基于骑手手册（目标与失败谓词、安全集与符号规则）的约束技能学习，Earned-Authority Apprenticeship 逐级赋予残差策略高于手册先验的权限，只有新回合能认证既有技能时才保留检查点，从而以至少 1-δ 的概率保持这些技能；MuJoCo 实践中，原本无法完成转弯的先验变为转弯成功率至少 87%、多边形 90% 的骑手，免重训加入的导航层将留出迷宫与公园成功率从 17% 提升到 91%，骑手保持专业蹲姿的四分之一并在 10 个多边形中无跌倒完成 9 个。 | [arXiv 2026.12](https://arxiv.org/abs/2612.14151)<br>[项目](https://aliarb.github.io/humanoid-ride/) |
 | [SoLO: Single-lookahead Latent Humanoid cOntroller for Robust Trajectory Tracking](https://arxiv.org/abs/2612.14127) | Core | — | SoLO 是冻结潜技能先验上的中层控制器，其全部指令是相对人形机器人的单个前视位置，因此加速、转向与恢复由策略学习而非指定，并用以标定多项式将指令速度映射到前视距离，使同一控制器无需重训即可作为速度跟踪器；借助稀疏到达目标奖励与参考状态初始化，在 50 条 2-5 m/s 赛道基准上取得 0.20 m 平均横向误差与 90.6% 完成率（稠密窗口 PACER：0.46 m、78.9%），在 0.5-7 m/s 下于 1 m 走廊内复现 1,300 条真实篮球运动员轨迹中的 96%，消融表明更丰富的窗口或稠密奖励会降低高速跟踪性能。 | [arXiv 2026.12](https://arxiv.org/abs/2612.14127) |
