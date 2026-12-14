@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **386 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **393 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,19 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-10。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-11。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [PINE: Learning Humanoid State Estimation from Collocation Points under Physical Constraints](https://arxiv.org/abs/2612.18951) | Enabling | — | PINE 无需运动轨迹、仅凭物理约束训练人形状态估计器：从机器人模型生成独立配点，学习强制 IMU 运动学一致性与接触约束的修正，推理时将解析 IMU 传播与学习修正结合，仅用 IMU 与关节传感器递归估计朝向、速度与位置；在 26 段真实 Unitree G1 记录上平均绝对轨迹误差 1.09 m、旋转误差 3.6 度，较最佳既有方法将轨迹误差降低 49%，在三个未见仿真任务上位置与速度误差分别为 0.083 m 与 0.056 m/s。 | [arXiv 2026.12](https://arxiv.org/abs/2612.18951) |
+| [Reinforcement Learning of Reduced-Order Models for Frontal-Plane Stability of Bipedal Systems](https://arxiv.org/abs/2612.18815) | Core | — | 一个 RL 框架在无参考步态下塑造驱动式弹簧负载倒立摆模型的摆动腿长度轨迹，并由 Raibert 式控制器负责横向落足；在 0.5 s 步幅下所有模型配置均实现无跌倒行走、降低腿质量冲击力，在固定髋模型上重现类人双峰地面反力，展现内在的横向扰动鲁棒性，且相较在固定髋模型上失败的 CMA-ES 优化固定轨迹取得更高的每步平均回报。 | [arXiv 2026.12](https://arxiv.org/abs/2612.18815) |
+| [Dynamic Whole-Body Optimization for Humanoid Heavy Lifting: Real-Time Control and Dynamic Retargeting](https://arxiv.org/abs/2612.18778) | Related | — | 全身 MPC 的载荷感知扩展将操作物体显式建模为耦合的第二体，而非附加质量或外部扰动，并在实时可行的计算下演示 Dash 人形机器人动态举起相当于自身质量 29% 的杠铃；显式载荷建模能区分成功举起与失败，而每次求解仅比近似模型多 20% 计算，同一形式还可作为动态动作重定向器，从含载荷的人类演示生成全身动作。 | [arXiv 2026.12](https://arxiv.org/abs/2612.18778) |
+| [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | Related | — | Thinker-RSI 用三系统框架（推理智能体、异构技能库、实时控制器）统一高层推理、技能编排与实时控制，结合 VLA、世界-动作模型、几何条件动作生成与逆运动学，并采用双环递归自我改进机制，从经验中精化任务策略、编排与恢复，同时用执行反馈改进底层模型；在 RoboDojo、RoboColiseum 与 DexJoCo 基准及真实 UBTECH 人形机器人任务上评估技能编排、自适应执行与经验驱动改进。 | [arXiv 2026.12](https://arxiv.org/abs/2612.18668) |
+| [SHADOW: Steering Generalist Humanoid Control through Terrain and Contact Gradients](https://arxiv.org/abs/2612.18505) | Core | — | SHADOW 在独立采样的地形上，用平地参考动作经地形接地的可微世界模型训练单一控制器：平面落足梯度将脚推离台阶边缘，前向运动学地形几何把接触奖励的连杆梯度保留到更早动作，接触头提供平滑步态奖励；跌倒后继续训练并加入起身恢复代价。它在七个地形族上将 LaFAN 根相对 MPJPE 较 P-BFM 降低 29%，将下楼梯全掌支撑从 55.2% 提升到 78.3%、五秒推力恢复从 40.2% 提升到 66.4%，深度图像学生在实体 Unitree G1 上可行走、翻滚与空翻。 | [arXiv 2026.12](https://arxiv.org/abs/2612.18505) |
+| [Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration](https://arxiv.org/abs/2612.18396) | Related | — | Σ-0 从达成的几何（前向运动学或人体跟踪得到的头、根、腕位姿与十指尖位置）学习，使遥操作、动作捕捉与公开数据集的演示无需匹配硬件或控制器动作空间即可汇集；它监督指尖在场景中的作用位置，并用单一全身控制器在推理与跟踪延迟下连续执行预测块。加入人类演示与第二遥操作源后，G1 分布内平均成功率从 53.3% 提升到 83.3%、未见物体从 8.3% 提升到 61.7%，仅用公开演示训练的策略在五个任务上达到 65-100%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.18396) |
+| [Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control](https://arxiv.org/abs/2612.18220) | Enabling | — | Kin-Π 通过自动骨盆重定根、无量纲 Buckingham-Π 缩放、精确关节轴符号对称以及带随机关节锁定的运动学树注意力，从构造上消除物理单位、浮动基座放置与关节轴符号等任意机器人文件选择，使仅用 40 个参数化人体与 6 个机器人、在单张 RTX 4070 上不足 6 小时训练的 3.25M Transformer 可零样本迁移；在八台未见厂商机器人上无跌倒完成率 89.6%、严格姿态跟踪 73.4%（G1 为 100%），用 1,168 条干净片段提升到 93.4% 与 80.9%，两小时噪声与延迟微调在 33.3 ms 延迟下再提升 32.5 个百分点。 | [arXiv 2026.12](https://arxiv.org/abs/2612.18220) |
 | [CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids](https://arxiv.org/abs/2612.17317) | Enabling | — | CanonMimic 将观测、动作与身体描述映射到规范接口，使各量在人形机器人间具有一致的物理含义，从而把动作缩放、参考坐标系与默认姿态等任意约定与真实动力学差异分离，并结合程序化身体生成与通过可微世界模型训练的形态条件策略；在 16 台未见人形机器人上零样本跟踪成功率达 94.4%，而用相同身体训练的形态条件基线为 69.9%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.17317) |
 | [BriLL: Bridging the Perception Gap in LiDAR Height Maps for Humanoid Locomotion](https://arxiv.org/abs/2612.16671) | Core | — | BriLL 将高度参考不变的地形表示（减去地图均值以消除整体垂直偏移，训练编码器融合高度图与本体感觉历史、解码器重建无噪声地图）与机载建图流程（补全踏面结构并进行高频位姿对齐）结合；仿真中在五类地形上的平均成功率接近理想地图参考，单一策略零样本部署到全尺寸人形机器人，可稳定穿越多样地形，并在水洼与夜间低光下可靠行走。 | [arXiv 2026.12](https://arxiv.org/abs/2612.16671) |
 | [TrackBack: Improving Humanoid Motion Executability via Closed-Loop Execution Feedback](https://arxiv.org/abs/2612.16392) | Enabling | — | TrackBack 是轻量精化模块，通过可微世界模型反传闭环跟踪动力学，在单次前向中固定估计根轨迹、仅精化关节指令，使单目视频的人形参考动作具备物理可执行性；在真实视频基准、非 RGB 机器人动作及向未见控制器的零样本迁移上，它以极小姿态代价和毫秒级精化延迟取得优异表现，表明仅细微的参考关节编辑就能显著改善执行根跟踪与全局路径精度。 | [arXiv 2026.12](https://arxiv.org/abs/2612.16392) |

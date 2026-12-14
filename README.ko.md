@@ -4,7 +4,7 @@
 
 ![휴머노이드 보행 티저 이미지](resource/teaser.png)
 
-휴머노이드·이족 이동 기술과 관련 연구 **386편**의 핵심 방법과 결과를 연도별로 정리했습니다.
+휴머노이드·이족 이동 기술과 관련 연구 **393편**의 핵심 방법과 결과를 연도별로 정리했습니다.
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,19 @@
 
 **Scope 분류:** **Core** = 보행·달리기·발 디딤·지형 통과·균형·회복, **Enabling** = 모션 추종·리타기팅·상태 추정·데이터셋·학습/제어 방법론, **Related** = 내비게이션·이동·조작·비보행 이동·휴머노이드 이동을 평가한 범용 로봇 제어. 논문의 모든 실험이 아닌 주된 기여를 기준으로 분류합니다.
 
-확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-10.
+확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-11.
 
 ## 2026
 
 | 논문 | Scope | 학회·저널 | 핵심 한 줄 | 자료 |
 | :--- | :--- | :--- | :--- | :--- |
+| [PINE: Learning Humanoid State Estimation from Collocation Points under Physical Constraints](https://arxiv.org/abs/2612.18951) | Enabling | — | PINE은 모션 궤적 없이 물리 제약으로 휴머노이드 상태 추정기를 학습한다. 로봇 모델에서 독립 콜로케이션 포인트를 생성하고 IMU 운동학 일관성과 접촉 제약을 강제하는 보정을 학습하며, 추론 시 해석적 IMU 전파와 학습 보정을 결합해 IMU·관절 센서만으로 방향·속도·위치를 재귀 추정한다. 실제 Unitree G1 기록 26개에서 평균 절대 궤적 오차 1.09 m, 회전 오차 3.6도로 최선 기존 방법 대비 궤적 오차를 49% 줄이고, 미학습 시뮬레이션 과제 3개에서 위치 0.083 m·속도 0.056 m/s 오차를 달성한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.18951) |
+| [Reinforcement Learning of Reduced-Order Models for Frontal-Plane Stability of Bipedal Systems](https://arxiv.org/abs/2612.18815) | Core | — | RL 프레임워크가 참조 보행 없이 구동형 SLIP 모델의 스윙 다리 길이 궤적을 형성하고 Raibert 방식 제어기가 발을 측방 배치한다. 0.5초 스트라이드에서 모든 모델 구성에서 낙상 없는 보행을 달성하고 다리 질량 충격력을 줄이며, 고정 힙 모델에서 인간형 이중 봉우리 지면 반력을 재현하고, 내재적 측방 교란 견고성을 보이며, 고정 힙 모델에서 실패한 CMA-ES 최적화 고정 궤적보다 스텝당 평균 보상이 높다. | [arXiv 2026.12](https://arxiv.org/abs/2612.18815) |
+| [Dynamic Whole-Body Optimization for Humanoid Heavy Lifting: Real-Time Control and Dynamic Retargeting](https://arxiv.org/abs/2612.18778) | Related | — | 전신 MPC의 하중 인식 확장은 조작 물체를 부가 질량이나 외란 대신 결합된 두 번째 물체로 명시적으로 모델링하고, Dash 휴머노이드가 실시간 가능한 연산으로 로봇 질량의 29%에 해당하는 바벨을 역동적으로 들어 올림을 시연한다. 명시적 하중 모델링이 성공적 인상과 실패를 가르며, 근사 모델 대비 해마다 연산을 20%만 늘린다. 같은 정식화가 하중을 포함한 인간 시연에서 전신 모션을 만드는 동적 모션 리타기터로도 쓰인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.18778) |
+| [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) | Related | — | Thinker-RSI는 고수준 추론·스킬 오케스트레이션·실시간 제어를 3시스템 하네스(추론 에이전트, 이종 스킬 라이브러리, 실시간 제어기)로 통합하고 VLA·월드-액션 모델·기하 조건 모션 생성·역기구학을 결합한다. 이중 루프 재귀 자기 개선이 경험에서 과제 전략·오케스트레이션·복구를 정교화하고 실행 피드백으로 기반 모델을 개선한다. RoboDojo·RoboColiseum·DexJoCo 벤치마크와 실제 UBTECH 휴머노이드 과제에서 스킬 오케스트레이션·적응 실행·경험 기반 개선을 평가한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.18668) |
+| [SHADOW: Steering Generalist Humanoid Control through Terrain and Contact Gradients](https://arxiv.org/abs/2612.18505) | Core | — | SHADOW은 독립 샘플링한 지형에서 평지 참조 모션으로 지형 기반 미분 가능 월드 모델을 통해 단일 제어기를 학습한다. 평면 발디딤 그라디언트가 발을 계단 모서리에서 밀어내고, 순기구학 지형 기하가 접촉 보상의 링크 그라디언트를 이전 행동까지 보존하며, 접촉 헤드가 매끄러운 보행 보상을 제공한다. 낙상 후에도 학습을 계속하며 기립 복구 비용을 준다. LaFAN 루트 기준 MPJPE를 7개 지형군에서 P-BFM 대비 29%, 계단 하강 전발 지지 55.2%→78.3%, 5초 밀기 복구 40.2%→66.4%로 높이고, 깊이 이미지 학생이 실제 Unitree G1에서 걷고 구르고 공중제비한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.18505) |
+| [Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration](https://arxiv.org/abs/2612.18396) | Related | — | Σ-0은 순기구학 또는 인간 추적으로 얻은 머리·루트·손목 자세와 열 손끝 위치라는 달성 기하로 학습해, 텔레오퍼레이션·모캡·공개 데이터셋 시연을 하드웨어나 제어기 행동 공간을 맞추지 않고 통합한다. 손끝이 장면에서 작용하는 곳을 지도하고 단일 전신 제어기로 추론·추적 지연 하에서 예측 청크를 연속 실행한다. 인간 시연과 두 번째 텔레오퍼레이션 소스를 더하면 G1 평균 성공률이 분포 내 53.3%→83.3%, 미학습 물체 8.3%→61.7%로 오르고, 공개 시연만으로 학습한 정책이 5개 과제에서 65~100%를 달성한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.18396) |
+| [Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control](https://arxiv.org/abs/2612.18220) | Enabling | — | Kin-Π는 자동 골반 재루팅, 무차원 Buckingham-Π 스케일링, 정확한 관절축 부호 대칭, 무작위 관절 잠금을 갖춘 운동학 트리 어텐션으로 단위·부유 베이스 배치·관절축 부호 같은 임의 로봇 파일 선택을 구성적으로 제거해, 40개 파라메트릭 인간과 6개 로봇으로 RTX 4070 한 대에서 6시간 미만 학습한 3.25M Transformer가 제로샷 전이된다. 미학습 제조사 로봇 8대에서 무낙상 완주 89.6%·엄격 자세 추종 73.4%(G1 100%)를 달성하고, 1,168개 클린 클립으로 93.4%·80.9%까지 오르며, 노이즈·지연 2시간 파인튜닝이 33.3 ms 지연에서 32.5%p를 더한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.18220) |
 | [CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids](https://arxiv.org/abs/2612.17317) | Enabling | — | CanonMimic은 관측·행동·신체 설명을 휴머노이드 간 물리적 의미가 일관된 정준 인터페이스로 매핑해 행동 스케일·기준 좌표계·기본 자세 같은 임의 규약과 실제 동역학 차이를 분리하고, 절차적 신체 생성과 미분 가능 월드 모델로 학습한 형태 조건 정책을 결합한다. 16개 미학습 휴머노이드에서 제로샷 추종 성공률 94.4%로, 같은 신체로 학습한 형태 조건 베이스라인 69.9%를 크게 앞선다. | [arXiv 2026.12](https://arxiv.org/abs/2612.17317) |
 | [BriLL: Bridging the Perception Gap in LiDAR Height Maps for Humanoid Locomotion](https://arxiv.org/abs/2612.16671) | Core | — | BriLL은 지도 평균을 빼 균일 수직 오프셋을 제거하고 높이맵과 고유수용 이력을 융합하는 인코더를 학습하며 디코더가 잡음 없는 지도를 복원하는 높이 기준 불변 지형 표현과, 트레드 구조 완성·고주파 자세 정렬로 지도를 개선하는 온보드 매핑 파이프라인을 결합한다. 시뮬레이션에서 다섯 지형 클래스 평균 성공률이 이상적 지도 참조에 근접하고, 단일 정책이 풀사이즈 휴머노이드에 제로샷 배포되어 다양한 지형과 물웅덩이·야간 저조도에서도 안정적으로 보행한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.16671) |
 | [TrackBack: Improving Humanoid Motion Executability via Closed-Loop Execution Feedback](https://arxiv.org/abs/2612.16392) | Enabling | — | TrackBack은 미분 가능 월드 모델을 통해 폐루프 추적 동역학을 역전파하고 추정 루트 궤적을 고정한 채 관절 명령만 단일 순전파로 정제해, 단안 영상 기반 휴머노이드 참조 모션을 물리적으로 실행 가능하게 만드는 경량 모듈이다. 실제 영상 벤치마크·비RGB 로봇 모션·미학습 제어기로의 제로샷 전이에서 최소 자세 비용과 밀리초 정제 지연으로 우수한 성능을 보이며, 미세한 참조 관절 편집만으로 실행 루트 추적과 전역 경로 정확도가 크게 향상됨을 보인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.16392) |
