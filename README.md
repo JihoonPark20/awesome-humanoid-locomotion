@@ -1,4 +1,4 @@
-# Awesome Humanoid Locomotion
+# Awesome Humanoid Locomotion [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 **English** · [한국어](README.ko.md) · [中文](README.zh-CN.md)
 
