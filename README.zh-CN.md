@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **393 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **404 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,23 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-11。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-14。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning](https://arxiv.org/abs/2612.22962) | Enabling | — | SuperSafe 将人形运动跟踪建模为安全约束最优控制，并用双层优化求解其上镜图形式，联合合成安全跟踪策略及其作为安全证书的候选前向不变集：内层通过可微世界模型学习预算条件跟踪策略（预算规定可为安全牺牲多少跟踪性能），外层搜索最优预算；单一策略在实体人形机器人上跟踪高敏捷人体动作，同时在动态环境中保持安全。 | [arXiv 2026.12](https://arxiv.org/abs/2612.22962)<br>[项目](https://supersafe-humanoid.github.io/) |
+| [Playing to Their Strengths: Matching Task Objectives to Humanoid Motion-Tracker Capabilities](https://arxiv.org/abs/2612.22832) | Enabling | — | MATCHA 是按用户或 LLM 指定的权重（世界坐标身体位置、姿态、腕位姿、箱子位置与倾斜）在现有冻结动作跟踪器间调度的调度器，无需指定跟踪器名称；它从机器人状态学习运行哪个跟踪器、从参考何处开始，并在滞后时倒回，在未用于训练的片段上于 IsaacSim 完成 84.1%、MuJoCo 完成 68.5%（比最强单跟踪器高 37.6 与 27.7 个百分点），超过自适应调度方法与手写切换，并在真实 Unitree G1 的 30 次在线运行中完成 28 次（手写切换为 14 次）。 | [arXiv 2026.12](https://arxiv.org/abs/2612.22832) |
+| [Direct Text-Driven Humanoid Control as Motion Diffusion](https://arxiv.org/abs/2612.22772) | Enabling | — | DIRECT 通过将直接文本驱动的人形控制器在动作空间训练为动作扩散模型，消除了独立跟踪策略：把去噪 Transformer、闭环本体感觉动作头和 SuperMimic 式可微世界模型组合成一个复合去噪器，并利用冻结的 text-to-motion 检索提供感知与文本对齐监督，以及动作域表示分布匹配实现无教师的单步后训练；相较两阶段流程将训练计算降低 1000 倍以上，在 BONES-SEED 上超过 UniPhys 与 KIMODO+SONIC，并零样本部署到真实 Unitree G1，零样本跟踪成功率达 99.3%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.22772) |
+| [DynaFlow+: Unifying Humanoid Motion Tracking and Generation via Dynamics-Embedded Flow Matching](https://arxiv.org/abs/2612.22298) | Enabling | — | DynaFlow+ 将可微动力学嵌入流匹配，使人体动作跟踪与生成从一开始就在单一阶段联合学习：把跟踪建模为端点重建，让流时间连接跟踪与生成，用关键点掩码实现稀疏条件，并通过价值自举与窗口续接扩展到大数据集；它在动作跟踪与稀疏控制上均优于基线，生成对扰动鲁棒的多样本无条件动作，并无需微调即可迁移到真实 VR 遥操作。 | [arXiv 2026.12](https://arxiv.org/abs/2612.22298) |
+| [STREAM-Nav: Two-Stage Route-Guided Generation of Whole-Body Motion for Humanoid Navigation in Dynamic Crowds](https://arxiv.org/abs/2612.21739) | Related | — | STREAM-Nav 是两阶段条件流框架：粗阶段提出长时程路线及其全身动作参考，引导阶段在每条路线条件下生成精化路线与动作，并用几何筛选的闭环轨迹训练、在物理仿真中经 RL 精化；在反应式行人仿真中，它跨五个种子完成 120 个拥挤导航任务中的 118 个，并将平均机器人-行人接触事件较 AGILE+ORCA 降低 50.8%，且以机载 LiDAR 部署到真实 Unitree G1，应对有或无静态障碍的动态人群。 | [arXiv 2026.12](https://arxiv.org/abs/2612.21739) |
+| [AGenCode: Agents Synthesize Generalizable Low-Level Code Policies for Dexterous Manipulation and Humanoid Control](https://arxiv.org/abs/2612.20951) | Enabling | — | AGenCode 让基于 VLM 的编码智能体合成非神经网络闭环代码策略：生成候选脚本、在训练实例上执行，并借助网络搜索与协作依据执行反馈修订；所得冻结脚本将观测映射为动作，在覆盖灵巧抓取、双手举起、手内操作及两个人形控制任务（动作跟踪与搬箱）的五个留出任务上评估，仿真的全部五项均取得可观性能，并在部分任务上完成真实实验。 | [arXiv 2026.12](https://arxiv.org/abs/2612.20951) |
+| [Learning Contact-Guided Blind Navigation for Humanoid Robots](https://arxiv.org/abs/2612.20769) | Related | — | 该工作研究接触引导的盲导航：人形机器人没有远程障碍感知、仅有两个二值手部接触信号，需在基于移动控制器的分层师生框架下到达局部目标；接触门控教师仅在相应障碍被触碰后看到其几何，特权评论家可访问完整地图，教师通过动作监督与潜表示对齐蒸馏为仅用接触的循环学生，再进行学生单独 RL；在三个障碍场景中平均成功率达 92.5%，并在真实 Unitree G1 上证明了无需外部障碍测量的接触触发避障与目标恢复。 | [arXiv 2026.12](https://arxiv.org/abs/2612.20769) |
+| [Tabletop Benchmarks Hide the Gap: Evaluating Frontier LLMs on Real Humanoids and Dexterous Hands](https://arxiv.org/abs/2612.19531) | Enabling | — | CurrentDojo 是在全身人形控制与高自由度手部操作上比较前沿 LLM 的真实机器人基准，含四个机器人平台上的 18 个任务，覆盖指令遵循、主动感知、移动操作、地形穿越、灵巧操作与工具使用；对八个前沿 LLM 进行 1000 余次评分试验显示，固定基座双臂得分接近（Gemini 4 Neon 平均进度 64.4%），而人形与灵巧手任务更具区分度，人形上模型分差达 59 分，地形穿越、主动感知与灵巧操作比指令遵循更能区分模型。 | [arXiv 2026.12](https://arxiv.org/abs/2612.19531) |
+| [Floating-Base Distillation: Accelerating RL Skill Training over Humanoid Whole-Body Controllers](https://arxiv.org/abs/2612.19425) | Enabling | — | Floating-Base Distillation 在无腿浮动基座模型上训练人形技能，用浮动基座控制器替代完整全身控制器来驱动手臂电机并施加仅仿真的躯干力；Direct FBC 直接控制根运动，足以应对迈步任务，而 Mimic FBC 通过 RL 在全身控制器的动力学随机化分布及末端力扰动下复现其上体轨迹，在站立任务中需要它才能接近在 WBC 上训练的性能，并将每策略步仿真时间在 CPU 上降低 1.7-2.7 倍、GPU 上超过 4 倍。 | [arXiv 2026.12](https://arxiv.org/abs/2612.19425) |
+| [MTC 2.0: An Immersive Data Collection System for Humanoid Tasks in Cluttered Spaces](https://arxiv.org/abs/2612.19352) | Enabling | — | MTC 2.0 是基于 VR 的数据采集系统，让人类演示者沉浸于由真实重建合成的家庭环境，同时用高精度动作捕捉记录全身与手部动作，并按人类与人形机器人身高比缩放虚拟环境、按需渲染可见机器人自身躯体的任意机载视角；动作重定向与 RL 流程将单条演示转化为兼具无碰撞行走和接触一致手-物交互的专家全身人形策略。 | [arXiv 2026.12](https://arxiv.org/abs/2612.19352) |
+| [3D Value Maps from Human Demonstrations for Learning Scene-Aware Humanoid Locomotion](https://arxiv.org/abs/2612.19342) | Core | — | SahlMap 将人类演示者意图表示为可微的 3D 场景空间价值图——刻画空间推进的引导图、惩罚接近障碍的排斥图、鼓励在演示交互面接触的吸引图——从而无需关节级姿态匹配即可引导不同机体的人形机器人；轻量地图条件动作采样适配器为任意预训练全身控制器预测并精化潜动作先验，在采用 SONIC 控制器的 Unitree G1 初步仿真中，于含障碍与接触的环境里取得可观的任务成功率。 | [arXiv 2026.12](https://arxiv.org/abs/2612.19342) |
 | [PINE: Learning Humanoid State Estimation from Collocation Points under Physical Constraints](https://arxiv.org/abs/2612.18951) | Enabling | — | PINE 无需运动轨迹、仅凭物理约束训练人形状态估计器：从机器人模型生成独立配点，学习强制 IMU 运动学一致性与接触约束的修正，推理时将解析 IMU 传播与学习修正结合，仅用 IMU 与关节传感器递归估计朝向、速度与位置；在 26 段真实 Unitree G1 记录上平均绝对轨迹误差 1.09 m、旋转误差 3.6 度，较最佳既有方法将轨迹误差降低 49%，在三个未见仿真任务上位置与速度误差分别为 0.083 m 与 0.056 m/s。 | [arXiv 2026.12](https://arxiv.org/abs/2612.18951) |
 | [Reinforcement Learning of Reduced-Order Models for Frontal-Plane Stability of Bipedal Systems](https://arxiv.org/abs/2612.18815) | Core | — | 一个 RL 框架在无参考步态下塑造驱动式弹簧负载倒立摆模型的摆动腿长度轨迹，并由 Raibert 式控制器负责横向落足；在 0.5 s 步幅下所有模型配置均实现无跌倒行走、降低腿质量冲击力，在固定髋模型上重现类人双峰地面反力，展现内在的横向扰动鲁棒性，且相较在固定髋模型上失败的 CMA-ES 优化固定轨迹取得更高的每步平均回报。 | [arXiv 2026.12](https://arxiv.org/abs/2612.18815) |
 | [Dynamic Whole-Body Optimization for Humanoid Heavy Lifting: Real-Time Control and Dynamic Retargeting](https://arxiv.org/abs/2612.18778) | Related | — | 全身 MPC 的载荷感知扩展将操作物体显式建模为耦合的第二体，而非附加质量或外部扰动，并在实时可行的计算下演示 Dash 人形机器人动态举起相当于自身质量 29% 的杠铃；显式载荷建模能区分成功举起与失败，而每次求解仅比近似模型多 20% 计算，同一形式还可作为动态动作重定向器，从含载荷的人类演示生成全身动作。 | [arXiv 2026.12](https://arxiv.org/abs/2612.18778) |
