@@ -4,7 +4,7 @@
 
 ![휴머노이드 보행 티저 이미지](resource/teaser.png)
 
-휴머노이드·이족 이동 기술과 관련 연구 **404편**의 핵심 방법과 결과를 연도별로 정리했습니다.
+휴머노이드·이족 이동 기술과 관련 연구 **411편**의 핵심 방법과 결과를 연도별로 정리했습니다.
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,19 @@
 
 **Scope 분류:** **Core** = 보행·달리기·발 디딤·지형 통과·균형·회복, **Enabling** = 모션 추종·리타기팅·상태 추정·데이터셋·학습/제어 방법론, **Related** = 내비게이션·이동·조작·비보행 이동·휴머노이드 이동을 평가한 범용 로봇 제어. 논문의 모든 실험이 아닌 주된 기여를 기준으로 분류합니다.
 
-확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-14.
+확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-15.
 
 ## 2026
 
 | 논문 | Scope | 학회·저널 | 핵심 한 줄 | 자료 |
 | :--- | :--- | :--- | :--- | :--- |
+| [Learning Motion Priors for Robust Human-Like Path-Conditioned Humanoid Whole-Body Control](https://arxiv.org/abs/2612.24638) | Core | — | 3단계 프레임워크가 인간 보행 프라이어를 경로 조건 휴머노이드 전신 제어로 전이한다. 보조 재구성을 갖춘 상태 조건 모션 인코더가 제어 지향 표현을 학습하고, 교차 조건 잠재 증류가 이를 경로 인코더로 옮기며, 미분 가능 월드 모델 그래디언트가 교사-학생 정렬과 함께 경로 인코더·행동 디코더를 공동 최적화해 모션 프라이어를 보존한다. 100개 짝지은 궤적에서 폐루프 최적화가 오프라인 증류 대비 평면 속도·전신 위치 오차를 약 49%·58% 줄이고, 정책이 29-DoF A3 휴머노이드에서 50 Hz, 온보드 추론 2.286 ms로 실행된다. | [arXiv 2026.12](https://arxiv.org/abs/2612.24638) |
+| [XRetarget: Cross-Robot Humanoid Motion Retargeting via Transfer of Link Orientations and Foot-Contact Timing](https://arxiv.org/abs/2612.23821) | Enabling | — | XRetarget는 스케일된 키포인트 위치 대신 링크 방향과 발 접촉 타이밍을 전이하고, 강한 지면 간극·자기 충돌·관절 한도 제약 아래 궤적 최적화로 참조를 피팅해 링크 위치·발 디딤이 대상 로봇에 적응하도록 하는 로봇 간 모션 리타기팅이다. 6개 휴머노이드 간 1,020회 전이에서 5개 베이스라인보다 기하 타당성을 높이고 발 미끄러짐을 줄이며 Unitree 큐레이션 참조 대비 최저 루트 기준 신체 위치 오차를 달성하고, 리타기팅된 모션을 추적 정책으로 학습해 실제 Unitree G1에 배포해 검증한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.23821) |
+| [Learning to Walk from CAD: PPO-Based Locomotion Control for the PaiByTwo Biped](https://arxiv.org/abs/2612.23809) | Core | — | 파이프라인이 1.32 m PaiByTwo 이족 로봇의 기계 CAD 어셈블리를 다리당 5개 구동 관절을 가진 MuJoCo 모델로 변환하고, H100 한 대에서 8,192개 병렬 로봇을 시뮬레이션하는 MJX에서 속도 명령 PPO 보행 정책을 학습한다. 1.5억 환경 스텝 학습에 10.4분이 걸렸고, 50 Hz 정책은 0.4 m/s 명령에 0.41 m/s로 보행(RMS 속도 오차 0.025 m/s)하며 0.70초 보폭·12% 이중 지지·최대 23 Nm 토크를 쓰고, 전진·회전·측방·후진 명령을 따르며 0.5 m/s 밀기 3회를 견디고, 의존성 없는 NumPy 구현으로 Jetson Orin에 배포된다. | [arXiv 2026.12](https://arxiv.org/abs/2612.23809) |
+| [PRED: Proprioception-Aware Event-Stream Decomposition for Independently Moving Objects Segmentation and Forecasting on Humanoids](https://arxiv.org/abs/2612.23708) | Enabling | — | PRED는 관절·관성 측정과 발행된 명령으로 자기운동 흐름, 신체 마스크, 운동 보상 이벤트를 렌더링한 뒤 배경·로봇 몸체·독립 이동 물체를 분할하고, 예측된 로봇 운동 변위에 제한된 학습 잔차를 더해 마스크를 최대 100 ms 앞까지 예측한다. 시뮬레이션 휴머노이드 두 대에서 고유수용감각 없는 동일 네트워크보다 물체 재현율을 3.5~5.6%p 높이고, 실제 휴머노이드에서 파인튜닝 없이 보행 중 잘못된 독립 이동 물체 검출을 픽셀의 4.2%에서 0.7%로 6배 줄인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.23708) |
+| [Σ0: From Human Interaction and Motion to Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.23701) | Related | — | Σ0은 자기중심 영상에서 손 행동 예측으로 상호작용 프라이어를, 관찰된 골격 모션 재구성과 미래 예측으로 협응 프라이어를 서로 다른 세분성으로 학습하고, 로봇 감독 후학습 동안 고유수용감각 조건 직렬 교차 어텐션으로 두 프라이어를 결합해 인간 사전학습 궤적을 리타기팅하지 않고 로봇 고유 신체·손 행동을 직접 예측한다. SIMPLE 6개 과제에서 92.8% 성공률(최강 베이스라인 대비 8.1%p)을 달성하고, 동일 UnifoLM 후학습으로 과제당 10개 시연으로 83.3%를 달성해 인간 프라이어 사전학습 없는 변형의 100개 시연 75.0%를 앞선다. | [arXiv 2026.12](https://arxiv.org/abs/2612.23701) |
+| [Super Visual Mimic: Learning Perceptive Humanoid Control in Hours](https://arxiv.org/abs/2612.23596) | Core | — | Super Visual Mimic은 지형 인식 미분 가능 월드 모델을 학습하고 공유 모터 디코더로 특권 모션 추적기와 시각 정책을 한 단계에서 공동 최적화한다. 어려운 파쿠르에서 41 GPU-시간 학습한 PHP 베이스라인을 2 GPU-시간 미만에 앞서고, GPU 한 대로 7시간 학습해 다양한 동적 전신 모션을 수행하고 미학습 지형에 일반화하며 별도 모션 생성기 없이 모터 기술을 조합하고 여러 물리 시뮬레이터에 제로샷 전이되는 범용 지각 제어기를 학습한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.23596) |
+| [Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos](https://arxiv.org/abs/2612.23185) | Enabling | — | 3단계 프레임워크가 3인칭 단안 영상을 전신 휴머노이드 시연으로 변환한다. 에이전트 기반 4D 재구성이 멀티모달 에이전트의 접촉 구간으로 인간·물체 모션을 피팅하고 안정 파지 동안 공유 물체 기준 손목 자세로 흐린 프레임을 제약하며, 접촉 기반 전신 리타기팅이 접촉 영역을 손목 목표로 매핑하고 자세·발 디딤을 최적화하며, 미분 가능 월드 모델 제어가 하중 하 잔차 추적 정책을 학습한다. InterCap 18개 클립에서 재구성 접촉 F1 0.941(CARI4D-Wild 0.690), 6개 과제 125개 영상 중 85개가 전신 참조를 생성하고, 10,880회 무작위 MuJoCo 시험의 76.7%에서 중간 물체 리셋 없이 추적에 성공한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.23185)<br>[프로젝트](https://swjthedad.github.io/hmh/) |
 | [SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning](https://arxiv.org/abs/2612.22962) | Enabling | — | SuperSafe는 휴머노이드 모션 추적을 안전 제약 최적 제어로 정식화하고 그 에피그래프 형식을 이층 최적화로 풀어, 안전한 추적 정책과 안전 인증서인 후보 전방 불변 집합을 함께 합성한다. 내부 문제에서는 미분 가능 월드 모델로 예산 조건 추적 정책을 학습하며 예산은 안전을 위해 희생할 추적 성능을 지정하고, 외부 문제는 최적 예산을 탐색한다. 단일 정책이 실제 휴머노이드에서 고난도 민첩 모션을 추적하면서 동적 환경의 안전을 유지한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.22962)<br>[프로젝트](https://supersafe-humanoid.github.io/) |
 | [Playing to Their Strengths: Matching Task Objectives to Humanoid Motion-Tracker Capabilities](https://arxiv.org/abs/2612.22832) | Enabling | — | MATCHA는 월드 프레임 신체 위치·자세·손목 자세·상자 위치·기울기 목표에 대한 사용자 또는 LLM 지정 가중치에 따라 기존 동결 모션 추적기 중 무엇을 쓸지 고르는 스케줄러로, 추적기 이름을 지정하지 않는다. 로봇 상태로 어떤 추적기를 언제 시작할지 학습하고 지연 시 되감기를 하며, 학습에 안 쓴 클립의 장기 과제에서 IsaacSim 84.1%, MuJoCo 68.5%(최강 단일 추적기 대비 37.6·27.7%p)를 달성하고 적응 스케줄링 기법과 수작업 스위치를 앞서며, 실제 Unitree G1 온라인 30회 중 28회 성공(수작업 스위치 14회)한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.22832) |
 | [Direct Text-Driven Humanoid Control as Motion Diffusion](https://arxiv.org/abs/2612.22772) | Enabling | — | DIRECT는 별도 추적 정책을 없애고 텍스트 기반 휴머노이드 제어기를 모션 공간의 모션 확산 모델로 직접 학습한다. 노이즈 제거 Transformer, 폐루프 고유수용 행동 헤드, SuperMimic식 미분 가능 월드 모델을 하나의 복합 디노이저로 결합하고, 동결된 text-to-motion 검색으로 지각·텍스트 정렬 감독을 주며 모션 도메인 표현 분포 매칭으로 교사 없는 1스텝 후학습을 한다. 2단계 파이프라인 대비 학습 연산을 1,000배 이상 줄이고 BONES-SEED에서 UniPhys·KIMODO+SONIC을 앞서며, 실제 Unitree G1에 제로샷 배포되어 99.3% 제로샷 추적 성공률을 보인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.22772) |

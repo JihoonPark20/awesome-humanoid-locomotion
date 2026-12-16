@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **404 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **411 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,19 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-14。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-15。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [Learning Motion Priors for Robust Human-Like Path-Conditioned Humanoid Whole-Body Control](https://arxiv.org/abs/2612.24638) | Core | — | 一个三阶段框架将人类行走先验迁移到路径条件的人形全身控制：带辅助重建的状态条件动作编码器学习面向控制的表示，跨条件潜蒸馏将其传给路径编码器，可微世界模型梯度结合离线与在线状态分布上的师生对齐，联合优化路径编码器与动作解码器以保持动作先验；在 100 条配对轨迹上，闭环优化相较离线蒸馏将平面速度与全身位置误差分别降低约 49% 与 58%，策略在 29 自由度 A3 人形机器人上以 50 Hz 运行、机载推理 2.286 ms。 | [arXiv 2026.12](https://arxiv.org/abs/2612.24638) |
+| [XRetarget: Cross-Robot Humanoid Motion Retargeting via Transfer of Link Orientations and Foot-Contact Timing](https://arxiv.org/abs/2612.23821) | Enabling | — | XRetarget 采用机器人间动作重定向：转移连杆朝向与足部接触时序，而非缩放的关键点位置，再在硬性离地间隙、自碰撞与关节限制约束下用轨迹优化拟合这些参考，使连杆位置与落足适应目标机器人；在六台人形机器人间的 1,020 次迁移中，它相较五个基线提升几何有效性、减少足部打滑，并在 Unitree 精选参考上取得最低根相对身体位置误差，重定向动作通过部署在实体 Unitree G1 上的跟踪策略验证。 | [arXiv 2026.12](https://arxiv.org/abs/2612.23821) |
+| [Learning to Walk from CAD: PPO-Based Locomotion Control for the PaiByTwo Biped](https://arxiv.org/abs/2612.23809) | Core | — | 该管线将 1.32 m PaiByTwo 双足机器人的机械 CAD 装配转换为每条腿五个驱动关节的 MuJoCo 模型，并在单张 H100 上以 8,192 台并行机器人于 MJX 中训练速度指令的 PPO 行走策略；1.5 亿环境步训练耗时 10.4 分钟，50 Hz 策略对 0.4 m/s 指令以 0.41 m/s 行走（RMS 速度误差 0.025 m/s），步幅 0.70 s、双支撑 12%，最多用 23 Nm 扭矩，可执行前进、转向、侧移与后退指令，承受三次 0.5 m/s 推力后保持站立，并导出为无依赖 NumPy 实现部署到 Jetson Orin。 | [arXiv 2026.12](https://arxiv.org/abs/2612.23809) |
+| [PRED: Proprioception-Aware Event-Stream Decomposition for Independently Moving Objects Segmentation and Forecasting on Humanoids](https://arxiv.org/abs/2612.23708) | Enabling | — | PRED 利用关节与惯性测量及已下发指令渲染自运动流、身体掩码与运动补偿事件，再分割背景、机器人本体与独立运动物体，并在预测机器人运动产生的位移上加入有界学习残差，将掩码预测到未来 100 ms；在两台仿真人形机器人上，其物体召回率比无本体感觉的同一网络高 3.5-5.6 个百分点，在实体人形机器人上无需微调即将行走时误检独立运动物体的像素比例从 4.2% 降至 0.7%，降低六倍。 | [arXiv 2026.12](https://arxiv.org/abs/2612.23708) |
+| [Σ0: From Human Interaction and Motion to Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.23701) | Related | — | Σ0 从自我中心视频以互补粒度学习先验：通过手部动作预测获得交互先验，通过联合重建观测骨骼动作并预测其未来演化获得协调先验；在机器人监督后训练中，它用本体感觉条件化串行交叉注意力融合两种先验，直接预测机器人原生身体与手部动作，无需重定向人类预训练轨迹；在六个 SIMPLE 任务上成功率达 92.8%（比最强基线高 8.1 个百分点），并在匹配的 UnifoLM 后训练下，每任务 10 条演示即达 83.3%，而无人类先验预训练的变体用 100 条仅达 75.0%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.23701) |
+| [Super Visual Mimic: Learning Perceptive Humanoid Control in Hours](https://arxiv.org/abs/2612.23596) | Core | — | Super Visual Mimic 学习地形感知的可微世界模型，并在单阶段中用共享运动解码器联合优化特权动作跟踪器与视觉策略；在挑战性跑酷上，它以不到 2 GPU 小时超过训练了 41 GPU 小时的 PHP 基线，并在单 GPU 上训练 7 小时得到通才感知控制器，可执行多样动态全身动作、泛化到未见地形、无需独立动作生成器即可组合运动技能，并零样本跨多个物理仿真器迁移。 | [arXiv 2026.12](https://arxiv.org/abs/2612.23596) |
+| [Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos](https://arxiv.org/abs/2612.23185) | Enabling | — | 一个三阶段框架将第三人称单目视频转化为全身人形演示：智能体引导的 4D 重建利用多模态智能体识别的接触区间拟合人与物体运动，并在稳定握持期间用共享的物体相对腕位姿约束模糊帧；接触引导的全身重定向将接触区域映射为腕部目标并优化姿态与落足；可微世界模型控制训练负载下的残差跟踪策略。在 18 条 InterCap 片段上重建的宏观接触 F1 达 0.941（CARI4D-Wild 为 0.690），六个任务中 125 段视频有 85 段生成全身参考，10,880 次随机 MuJoCo 试验中 76.7% 在无中途物体重置下跟踪成功。 | [arXiv 2026.12](https://arxiv.org/abs/2612.23185)<br>[项目](https://swjthedad.github.io/hmh/) |
 | [SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning](https://arxiv.org/abs/2612.22962) | Enabling | — | SuperSafe 将人形运动跟踪建模为安全约束最优控制，并用双层优化求解其上镜图形式，联合合成安全跟踪策略及其作为安全证书的候选前向不变集：内层通过可微世界模型学习预算条件跟踪策略（预算规定可为安全牺牲多少跟踪性能），外层搜索最优预算；单一策略在实体人形机器人上跟踪高敏捷人体动作，同时在动态环境中保持安全。 | [arXiv 2026.12](https://arxiv.org/abs/2612.22962)<br>[项目](https://supersafe-humanoid.github.io/) |
 | [Playing to Their Strengths: Matching Task Objectives to Humanoid Motion-Tracker Capabilities](https://arxiv.org/abs/2612.22832) | Enabling | — | MATCHA 是按用户或 LLM 指定的权重（世界坐标身体位置、姿态、腕位姿、箱子位置与倾斜）在现有冻结动作跟踪器间调度的调度器，无需指定跟踪器名称；它从机器人状态学习运行哪个跟踪器、从参考何处开始，并在滞后时倒回，在未用于训练的片段上于 IsaacSim 完成 84.1%、MuJoCo 完成 68.5%（比最强单跟踪器高 37.6 与 27.7 个百分点），超过自适应调度方法与手写切换，并在真实 Unitree G1 的 30 次在线运行中完成 28 次（手写切换为 14 次）。 | [arXiv 2026.12](https://arxiv.org/abs/2612.22832) |
 | [Direct Text-Driven Humanoid Control as Motion Diffusion](https://arxiv.org/abs/2612.22772) | Enabling | — | DIRECT 通过将直接文本驱动的人形控制器在动作空间训练为动作扩散模型，消除了独立跟踪策略：把去噪 Transformer、闭环本体感觉动作头和 SuperMimic 式可微世界模型组合成一个复合去噪器，并利用冻结的 text-to-motion 检索提供感知与文本对齐监督，以及动作域表示分布匹配实现无教师的单步后训练；相较两阶段流程将训练计算降低 1000 倍以上，在 BONES-SEED 上超过 UniPhys 与 KIMODO+SONIC，并零样本部署到真实 Unitree G1，零样本跟踪成功率达 99.3%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.22772) |
