@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **411 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **417 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,18 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-15。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-16。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [FreeStrike: Learning Humanoid Badminton with Compatible Task Objectives](https://arxiv.org/abs/2612.26546) | Related | — | FreeStrike 是联合训练人形羽毛球全身策略的 RL 系统，其平衡奖励允许多种击球姿态，接近奖励对下降飞行窗口内最近球拍-球遭遇计分，出球奖励以命中预期拍面且身体状态有效为条件；一条清晰击球策略在 99.84% 的尝试中未因跌倒或过度倾斜而终止，分别训练的挑高、网前、挑球策略在 64.65-82.23% 的尝试中到达目标区域，在 27 场硬件测试中，84 个识别来球有 54 个（64.3%）满足出球速度与方向标准，中位出球速度 12.48 m/s。 | [arXiv 2026.12](https://arxiv.org/abs/2612.26546)<br>[代码](https://github.com/ailab-pku/BadmintonLab-Motion/tree/main) |
+| [MooM: A Unified Multimodal Motion Engine for Heterogeneous Humanoids](https://arxiv.org/abs/2612.26521) | Enabling | — | MooM 是统一动作引擎，其多对一、一对多架构将单目视频、SMPL 动作捕捉、文本与稀疏关键帧映射到共享空间，由轻量解码器直接预测机器人关节轨迹，并在跨机体运动学监督与单向停止梯度对齐下联合训练观测编码器与机器人解码器；固定该接口后，带分组通道掩码的航向局部扩散先验无需中间 SMPL 序列即可统一文本合成、关键帧控制与跨模态续接，在四个基准上提升姿态精度、运动保真度与关键帧遵循度，且仅训练一个新解码器即可将四种模态扩展到新的人形机器人。 | [arXiv 2026.12](https://arxiv.org/abs/2612.26521) |
+| [HOI2ROI: Toward Reliable Indoor Humanoid Loco-Manipulation from Generated Human-Object Interaction](https://arxiv.org/abs/2612.26246) | Related | — | HOI2ROI 保持生成式人-物交互模型冻结，并通过在线潜转向沿标定基移动 SONIC token 以匹配节奏并避障、以及缺陷感知增强用生成器典型失败方式损坏的参考微调跟踪器，使执行更鲁棒：交互时门控使用微调跟踪器、行走时使用原跟踪器；仅用 OMOMO 抓放训练，在新建 346 任务 HOI2ROI-Bench 上将单房间抓取成功率从 0% 提升到 88.7%、多房间住宅 87.1%，泛化到未见生成器与房间，在真实 Unitree G1 上达 88.3%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.26246) |
+| [Extending Behavior Foundation Models for Interaction-Aware Humanoid Control](https://arxiv.org/abs/2612.26057) | Enabling | — | ExtendBFM 将行为基础模型扩展到交互感知的人形控制：统一的预训练目标同时学习人形机器人如何通过协调全身运动满足运动学约束，以及环境如何随之演化；它在控制接口中增加参考接触标签，在不暴露被接触实体的前提下指明预期接触的时间与位置，并给出仿真到现实的部署方案；在仿真与真实环境中，其在行走和交互任务上均优于现有行为基础模型。 | [arXiv 2026.12](https://arxiv.org/abs/2612.26057) |
+| [World-Model-Based System Identification and Adaptive Humanoid Control](https://arxiv.org/abs/2612.25700) | Enabling | — | WMsysID 利用可微世界模型在基于模型与无模型 RL 中进行系统辨识：通过优化动力学参数以最小化硬件 rollout 的多步预测误差，无需仿真器评估；在仿真中可在数秒内辨识人形、四足与机械臂动力学，可从 5 扩展到 94 个域随机化参数，在联合估计 65 个人形参数时归一化误差 0.073，并用标定损失曲率标记不可靠估计；在真实人形机器人上，不确定性感知的 DR 精化将不必要迈步从 24.9% 降至 5.9%，在线载荷辨识将停止后迈步从 32.2% 降至 19.0%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.25700) |
+| [EgoTrack: Learning Humanoid Loco-Manipulation from Human Egocentric Demonstrations](https://arxiv.org/abs/2612.25410) | Enabling | — | EgoTrack 是从自我中心人类演示、以有限遥操作学习人形移动操作的两阶段框架：共享全身动作空间连接公开视频、无机器人的任务演示与遥操作回合，30.8 万渲染回合预训练一个联合预测未来视频与运动的 6B 世界-动作模型，任务适配则把重定向动作经部署控制器在仿真中回放，并用迭代学习控制修正腕部与骨盆指令；在三个真实 Unitree G1 任务上，在相同遥操作预算下平均过程成功率达 63.2%，而仅遥操作为 32.9%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.25410) |
 | [Learning Motion Priors for Robust Human-Like Path-Conditioned Humanoid Whole-Body Control](https://arxiv.org/abs/2612.24638) | Core | — | 一个三阶段框架将人类行走先验迁移到路径条件的人形全身控制：带辅助重建的状态条件动作编码器学习面向控制的表示，跨条件潜蒸馏将其传给路径编码器，可微世界模型梯度结合离线与在线状态分布上的师生对齐，联合优化路径编码器与动作解码器以保持动作先验；在 100 条配对轨迹上，闭环优化相较离线蒸馏将平面速度与全身位置误差分别降低约 49% 与 58%，策略在 29 自由度 A3 人形机器人上以 50 Hz 运行、机载推理 2.286 ms。 | [arXiv 2026.12](https://arxiv.org/abs/2612.24638) |
 | [XRetarget: Cross-Robot Humanoid Motion Retargeting via Transfer of Link Orientations and Foot-Contact Timing](https://arxiv.org/abs/2612.23821) | Enabling | — | XRetarget 采用机器人间动作重定向：转移连杆朝向与足部接触时序，而非缩放的关键点位置，再在硬性离地间隙、自碰撞与关节限制约束下用轨迹优化拟合这些参考，使连杆位置与落足适应目标机器人；在六台人形机器人间的 1,020 次迁移中，它相较五个基线提升几何有效性、减少足部打滑，并在 Unitree 精选参考上取得最低根相对身体位置误差，重定向动作通过部署在实体 Unitree G1 上的跟踪策略验证。 | [arXiv 2026.12](https://arxiv.org/abs/2612.23821) |
 | [Learning to Walk from CAD: PPO-Based Locomotion Control for the PaiByTwo Biped](https://arxiv.org/abs/2612.23809) | Core | — | 该管线将 1.32 m PaiByTwo 双足机器人的机械 CAD 装配转换为每条腿五个驱动关节的 MuJoCo 模型，并在单张 H100 上以 8,192 台并行机器人于 MJX 中训练速度指令的 PPO 行走策略；1.5 亿环境步训练耗时 10.4 分钟，50 Hz 策略对 0.4 m/s 指令以 0.41 m/s 行走（RMS 速度误差 0.025 m/s），步幅 0.70 s、双支撑 12%，最多用 23 Nm 扭矩，可执行前进、转向、侧移与后退指令，承受三次 0.5 m/s 推力后保持站立，并导出为无依赖 NumPy 实现部署到 Jetson Orin。 | [arXiv 2026.12](https://arxiv.org/abs/2612.23809) |

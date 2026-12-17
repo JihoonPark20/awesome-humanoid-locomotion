@@ -4,7 +4,7 @@
 
 ![휴머노이드 보행 티저 이미지](resource/teaser.png)
 
-휴머노이드·이족 이동 기술과 관련 연구 **411편**의 핵심 방법과 결과를 연도별로 정리했습니다.
+휴머노이드·이족 이동 기술과 관련 연구 **417편**의 핵심 방법과 결과를 연도별로 정리했습니다.
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,18 @@
 
 **Scope 분류:** **Core** = 보행·달리기·발 디딤·지형 통과·균형·회복, **Enabling** = 모션 추종·리타기팅·상태 추정·데이터셋·학습/제어 방법론, **Related** = 내비게이션·이동·조작·비보행 이동·휴머노이드 이동을 평가한 범용 로봇 제어. 논문의 모든 실험이 아닌 주된 기여를 기준으로 분류합니다.
 
-확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-15.
+확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-16.
 
 ## 2026
 
 | 논문 | Scope | 학회·저널 | 핵심 한 줄 | 자료 |
 | :--- | :--- | :--- | :--- | :--- |
+| [FreeStrike: Learning Humanoid Badminton with Compatible Task Objectives](https://arxiv.org/abs/2612.26546) | Related | — | FreeStrike는 다양한 타격 자세를 허용하는 밸런스 보상, 하강 비행 구간 내 최근접 라켓-셔틀 조우를 점수화하는 접근 보상, 의도한 라켓 면 접촉과 유효 신체 상태에 조건화된 발사 보상으로 휴머노이드 배드민턴 전신 정책을 공동 학습하는 RL 시스템이다. 클리어 정책은 시도의 99.84%에서 낙상·과도 기울임 종료 없이 셔틀을 맞췄고, 별도 학습한 클리어·드롭·리프트 정책은 64.65~82.23%에서 목표 영역에 도달했으며, 실제 27개 세션에서 식별된 84개 피드 중 54개(64.3%)가 발사 속도·방향 기준을 충족했고 중앙 발사 속도는 12.48 m/s였다. | [arXiv 2026.12](https://arxiv.org/abs/2612.26546)<br>[코드](https://github.com/ailab-pku/BadmintonLab-Motion/tree/main) |
+| [MooM: A Unified Multimodal Motion Engine for Heterogeneous Humanoids](https://arxiv.org/abs/2612.26521) | Enabling | — | MooM은 다대일·일대다 아키텍처의 통합 모션 엔진으로, 단안 영상·SMPL 모션캡처·텍스트·희소 키프레임을 공유 공간에 매핑하고 경량 디코더가 로봇 관절 궤적을 직접 예측한다. 교차 기체 운동학 감독과 단방향 스톱그래디언트 정렬로 관측 인코더와 로봇 디코더를 공동 학습한다. 인터페이스를 고정한 채 그룹 채널 마스크를 갖춘 헤딩 로컬 확산 프라이어가 중간 SMPL 시퀀스 없이 텍스트 합성·키프레임 제어·교차 모달 연속을 통합해 4개 벤치마크에서 자세 정확도·운동 충실도·키프레임 준수를 개선하고, 디코더 하나만 학습해 네 모달리티를 새 휴머노이드로 확장한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.26521) |
+| [HOI2ROI: Toward Reliable Indoor Humanoid Loco-Manipulation from Generated Human-Object Interaction](https://arxiv.org/abs/2612.26246) | Related | — | HOI2ROI는 생성형 인간-물체 상호작용 모델을 동결한 채, 보정된 기저를 따라 SONIC 토큰을 이동시켜 속도·장애물 회피를 맞추는 온라인 잠재 스티어링과 생성기가 실패하는 방식으로 손상된 참조로 추적기를 파인튜닝하는 결함 인식 증강으로 실행을 견고하게 한다. 상호작용에는 파인튜닝 추적기, 보행에는 원본 추적기를 게이팅한다. OMOMO 집기-놓기만으로 학습해 새 346과제 HOI2ROI-Bench에서 단일 방 0%→88.7%, 다방 주택 87.1%로 집기 성공률을 높이고, 미학습 생성기·방에 일반화하며 실제 Unitree G1에서 88.3%를 달성한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.26246) |
+| [Extending Behavior Foundation Models for Interaction-Aware Humanoid Control](https://arxiv.org/abs/2612.26057) | Enabling | — | ExtendBFM은 행동 파운데이션 모델을 상호작용 인지 휴머노이드 제어로 확장한다. 통합 사전학습 목표가 전신 협응으로 운동학 제약을 만족하는 방법과 그에 따라 환경이 진화하는 방식을 함께 학습하고, 접촉 대상은 드러내지 않은 채 언제·어디에 접촉이 예상되는지를 알리는 참조 접촉 레이블로 제어 인터페이스를 확장하며, sim-to-real 배포 방안을 제시한다. 시뮬레이션과 실제 환경에서 기존 BFM보다 보행·상호작용 모두 우수한 성능을 보인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.26057) |
+| [World-Model-Based System Identification and Adaptive Humanoid Control](https://arxiv.org/abs/2612.25700) | Enabling | — | WMsysID는 미분 가능 월드 모델로 모델 기반·모델 없는 RL의 시스템 식별을 수행해, 하드웨어 롤아웃의 다단계 예측 오차를 최소화하도록 동역학 파라미터를 최적화하고 시뮬레이터 평가가 필요 없다. 시뮬레이션에서 휴머노이드·사족·매니퓰레이터 동역학을 수초 내 식별하고, 5~94개 도메인 무작위화 파라미터로 확장하며 65개 휴머노이드 파라미터 공동 추정 시 정규화 오차 0.073을 달성하고, 손실 곡률로 불신뢰 추정을 감지한다. 실제 휴머노이드에서 불확실성 인식 DR 정제가 원치 않는 스텝을 24.9%→5.9%로 줄이고, 온라인 하중 식별이 정지 후 스텝을 32.2%→19.0%로 줄인다. | [arXiv 2026.12](https://arxiv.org/abs/2612.25700) |
+| [EgoTrack: Learning Humanoid Loco-Manipulation from Human Egocentric Demonstrations](https://arxiv.org/abs/2612.25410) | Enabling | — | EgoTrack은 제한된 텔레오퍼레이션으로 자기중심 인간 시연에서 휴머노이드 로코-매니퓰레이션을 학습하는 2단계 프레임워크다. 공유 전신 행동 공간이 공개 영상·로봇 없는 과제 시연·텔레오퍼레이션 에피소드를 연결하고, 308K 렌더링 에피소드로 미래 영상과 모션을 공동 예측하는 6B 월드-액션 모델을 사전학습하며, 과제 적응은 리타기팅된 모션을 시뮬레이션의 배포 제어기로 재생하고 반복 학습 제어로 손목·골반 명령을 보정한다. 실제 Unitree G1 3개 과제에서 동일 텔레오퍼레이션 예산으로 평균 과정 성공률 63.2%(텔레오퍼레이션만 32.9%)를 달성한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.25410) |
 | [Learning Motion Priors for Robust Human-Like Path-Conditioned Humanoid Whole-Body Control](https://arxiv.org/abs/2612.24638) | Core | — | 3단계 프레임워크가 인간 보행 프라이어를 경로 조건 휴머노이드 전신 제어로 전이한다. 보조 재구성을 갖춘 상태 조건 모션 인코더가 제어 지향 표현을 학습하고, 교차 조건 잠재 증류가 이를 경로 인코더로 옮기며, 미분 가능 월드 모델 그래디언트가 교사-학생 정렬과 함께 경로 인코더·행동 디코더를 공동 최적화해 모션 프라이어를 보존한다. 100개 짝지은 궤적에서 폐루프 최적화가 오프라인 증류 대비 평면 속도·전신 위치 오차를 약 49%·58% 줄이고, 정책이 29-DoF A3 휴머노이드에서 50 Hz, 온보드 추론 2.286 ms로 실행된다. | [arXiv 2026.12](https://arxiv.org/abs/2612.24638) |
 | [XRetarget: Cross-Robot Humanoid Motion Retargeting via Transfer of Link Orientations and Foot-Contact Timing](https://arxiv.org/abs/2612.23821) | Enabling | — | XRetarget는 스케일된 키포인트 위치 대신 링크 방향과 발 접촉 타이밍을 전이하고, 강한 지면 간극·자기 충돌·관절 한도 제약 아래 궤적 최적화로 참조를 피팅해 링크 위치·발 디딤이 대상 로봇에 적응하도록 하는 로봇 간 모션 리타기팅이다. 6개 휴머노이드 간 1,020회 전이에서 5개 베이스라인보다 기하 타당성을 높이고 발 미끄러짐을 줄이며 Unitree 큐레이션 참조 대비 최저 루트 기준 신체 위치 오차를 달성하고, 리타기팅된 모션을 추적 정책으로 학습해 실제 Unitree G1에 배포해 검증한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.23821) |
 | [Learning to Walk from CAD: PPO-Based Locomotion Control for the PaiByTwo Biped](https://arxiv.org/abs/2612.23809) | Core | — | 파이프라인이 1.32 m PaiByTwo 이족 로봇의 기계 CAD 어셈블리를 다리당 5개 구동 관절을 가진 MuJoCo 모델로 변환하고, H100 한 대에서 8,192개 병렬 로봇을 시뮬레이션하는 MJX에서 속도 명령 PPO 보행 정책을 학습한다. 1.5억 환경 스텝 학습에 10.4분이 걸렸고, 50 Hz 정책은 0.4 m/s 명령에 0.41 m/s로 보행(RMS 속도 오차 0.025 m/s)하며 0.70초 보폭·12% 이중 지지·최대 23 Nm 토크를 쓰고, 전진·회전·측방·후진 명령을 따르며 0.5 m/s 밀기 3회를 견디고, 의존성 없는 NumPy 구현으로 Jetson Orin에 배포된다. | [arXiv 2026.12](https://arxiv.org/abs/2612.23809) |
