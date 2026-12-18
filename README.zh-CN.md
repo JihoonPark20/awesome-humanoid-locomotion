@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **417 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **420 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,15 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-16。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-17。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes](https://arxiv.org/abs/2612.29055) | Enabling | — | URA 在无需反复调节仿真器的情况下，用 5-10 分钟真实 rollout 改进现有的人形动作跟踪器：先在 61 台人形机器人上预训练无特权 World-Action-Value Transformer，从本体感觉历史与机器人物理描述推断动力学，再用有限真实 rollout 标定其世界模型，并通过可微想象 rollout 同时改进自身 actor 与 GEAR-SONIC、ScaleBFM 等独立跟踪器；在健康与老化 Unitree G1 上，全部 12 种设置的留出全局跟踪误差降低 5-21%，四分钟标定使舞蹈专家误差降低 69%，仿真中还恢复了失败的空中技能并适应未见人形机器人。 | [arXiv 2026.12](https://arxiv.org/abs/2612.29055) |
+| [MOTIF: A Language-Annotated Motion Capture Dataset with Integrated Fingers](https://arxiv.org/abs/2612.28923) | Enabling | — | MOTIF 是带语言标注并融合手指动作的动作捕捉数据集，包含 7,620 个片段（65.7 小时），以 BVH、SMPL-X 与 Unitree G1 格式发布，每段动作配三条字幕，并提出用于 BVH 到 SMPL-X 转换的旋转修复与用于机器人重定向的 T 姿势续接；旋转修复将每 10 万步的错误关节跳变从 7.65 降到 2.71，T 姿势续接将平均腕部朝向误差从 8.6 度降到 1.7 度，仅用 MOTIF 训练的动作跟踪器在未见 BONES-SEED 片段上完成 98.2% 的 rollout。 | [arXiv 2026.12](https://arxiv.org/abs/2612.28923) |
+| [PMM: Physicalizing the Motion Manifold through Supervised Tracking](https://arxiv.org/abs/2612.26671) | Enabling | — | PMM 将运动学动作生成器与其跟踪策略联合训练，并通过可微动力学解码器把身体的跟踪响应作为一阶梯度返回给生成器，将其拉向物理可执行的动作流形，同时由数据目标保持保真度；往返过程让策略在共同学习的生成器上练习，相较仅用数据训练减少残余力，在平地与所有崎岖地形图上相较先生成后跟踪都将跌倒降低一个数量级，可扩展到不同身体上的四个生成器，并形成可实时运行的纯神经角色。 | [arXiv 2026.12](https://arxiv.org/abs/2612.26671)<br>[项目](https://physicalizing.github.io/) |
 | [FreeStrike: Learning Humanoid Badminton with Compatible Task Objectives](https://arxiv.org/abs/2612.26546) | Related | — | FreeStrike 是联合训练人形羽毛球全身策略的 RL 系统，其平衡奖励允许多种击球姿态，接近奖励对下降飞行窗口内最近球拍-球遭遇计分，出球奖励以命中预期拍面且身体状态有效为条件；一条清晰击球策略在 99.84% 的尝试中未因跌倒或过度倾斜而终止，分别训练的挑高、网前、挑球策略在 64.65-82.23% 的尝试中到达目标区域，在 27 场硬件测试中，84 个识别来球有 54 个（64.3%）满足出球速度与方向标准，中位出球速度 12.48 m/s。 | [arXiv 2026.12](https://arxiv.org/abs/2612.26546)<br>[代码](https://github.com/ailab-pku/BadmintonLab-Motion/tree/main) |
 | [MooM: A Unified Multimodal Motion Engine for Heterogeneous Humanoids](https://arxiv.org/abs/2612.26521) | Enabling | — | MooM 是统一动作引擎，其多对一、一对多架构将单目视频、SMPL 动作捕捉、文本与稀疏关键帧映射到共享空间，由轻量解码器直接预测机器人关节轨迹，并在跨机体运动学监督与单向停止梯度对齐下联合训练观测编码器与机器人解码器；固定该接口后，带分组通道掩码的航向局部扩散先验无需中间 SMPL 序列即可统一文本合成、关键帧控制与跨模态续接，在四个基准上提升姿态精度、运动保真度与关键帧遵循度，且仅训练一个新解码器即可将四种模态扩展到新的人形机器人。 | [arXiv 2026.12](https://arxiv.org/abs/2612.26521) |
 | [HOI2ROI: Toward Reliable Indoor Humanoid Loco-Manipulation from Generated Human-Object Interaction](https://arxiv.org/abs/2612.26246) | Related | — | HOI2ROI 保持生成式人-物交互模型冻结，并通过在线潜转向沿标定基移动 SONIC token 以匹配节奏并避障、以及缺陷感知增强用生成器典型失败方式损坏的参考微调跟踪器，使执行更鲁棒：交互时门控使用微调跟踪器、行走时使用原跟踪器；仅用 OMOMO 抓放训练，在新建 346 任务 HOI2ROI-Bench 上将单房间抓取成功率从 0% 提升到 88.7%、多房间住宅 87.1%，泛化到未见生成器与房间，在真实 Unitree G1 上达 88.3%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.26246) |
