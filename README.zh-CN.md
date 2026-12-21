@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **420 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **427 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,19 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-17。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-18。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis](https://arxiv.org/abs/2612.31359) | Related | — | ResetBot 在无需任务特定动作参考的情况下学习目标条件全身技能：编码智能体在任务操作包络内生成并验证强力重置，在恢复机器人及场景物理状态的同时恢复执行器目标与低层控制器历史，以保持承重接触，策略则以冻结的行为基础模型作为平衡先验、在共享奖励下于笛卡尔空间探索；它在多种人形移动操作任务上与基线比较，研究学习动力学，并在实体人形机器人上评估仿真到现实迁移。 | [arXiv 2026.12](https://arxiv.org/abs/2612.31359) |
+| [Equipment-Aware Whole-Body Learning for Humanoid Maneuvering of Nonholonomic Wheeled Equipment](https://arxiv.org/abs/2612.30814) | Related | — | 设备感知全身学习让人形机器人与仿真的轮椅、手推车等轮式设备物理交互，获得运动跟踪奖励，并使用每轮单一地面接触加负载比例滚动阻力的模型；部署策略无需设备运动反馈，仅凭机器人侧观测与抓握输入跟随设备指令，在 48 种仿真条件下将主要阈值成功率从最佳外部基线的 7.0% 提升到 70.0%，在真实轮椅上将平均绝对航向变化降低约 92%，且无需微调即可将转向跟踪迁移到工业手推车。 | [arXiv 2026.12](https://arxiv.org/abs/2612.30814) |
+| [PhyRes: Retargeting Humanoid Motion for the Controller, Not the Pose](https://arxiv.org/abs/2612.30626) | Enabling | — | PhyRes 在冻结的因果运动学重定向器之上学习 104k 参数的轻量残差，通过故意偏置指令抵消控制器下垂，使执行质心保持在支撑足上方；平衡头通过冻结的控制器世界模型做短时程反传训练，其零阶偏置周期性地重新锚定到物理 rollout，第二阶段再解决自碰撞；在六个仿真套件中，它将行走打滑最多降低 59.5%、严重自碰撞降低 50 倍以上，同时以 CPU 上超过 100 Hz 保持动作保真度，媲美或优于离线轨迹优化，并零样本迁移到三个未见 RL 控制器、两个公开数据集与实体人形机器人，完成 7/7 单腿平衡试验（4/4 无绳）。 | [arXiv 2026.12](https://arxiv.org/abs/2612.30626) |
+| [Predictive Auxiliary Objective for Payload-Adaptive Multi-Motion Humanoid Balancing](https://arxiv.org/abs/2612.30428) | Core | — | 该论文表明，单一多动作人形平衡策略的长历史编码器可以通过由意图条件流占用模型导出的辅助未来观测预测目标更有效训练：将每种动作-载荷组合视为需从历史推断的潜意图，并与 PPO 一起从近期轨迹回放缓冲区在线优化该目标；在未知手部载荷的动态全身平衡基准上，于全尺寸 Unitree H1-2 仿真中相较 A-RMA 与长短历史基线提升归一化回报，并在硬件上增加负载下的单腿平衡时间。 | [arXiv 2026.12](https://arxiv.org/abs/2612.30428)<br>[项目](https://macstepien.github.io/PAO/) |
+| [STANCE: Contact-Routed World Models for Differentiable Humanoid Control](https://arxiv.org/abs/2612.30257) | Enabling | — | STANCE 是接触路由的可微世界模型，将内部残差限制在驱动关节、将外力限制在地面接触点，接触点力在空中平滑衰减、只向上推并遵循表面摩擦，使基座动量与支撑腿耦合而不产生粘滑梯度尖峰；在 MuJoCo 与 Drake 上，相较无约束网络、集成、事后投影与解析接触，它抑制低数据梯度利用，以一半样本达到目标多片段精度，在一分钟动力学偏移数据微调时抵抗崩溃，并支持动态踢腿 rollout、零数据刚度编辑以及离线真实人形日志上的跨步态泛化。 | [arXiv 2026.12](https://arxiv.org/abs/2612.30257) |
+| [InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.29980) | Enabling | — | InterHarness 是仿真框架，编码智能体无需任务演示，在不断增长的技能库上编写程序即可合成机体原生的人形移动操作数据：每个技能将代码规划的运动学参考与机器人自身手上的物理验证抓取、稀疏全身跟踪器和可执行检查配对，视觉-语言评论家审查渲染 rollout 并将每次批评转化为新检查；一周内智能体为 G1、H2 与 SMPL-X 编写了 60 多个任务程序，在 G1 上生成超过 70 小时带检查数据，相较 UMR 重定向的 GRAB 与 OMOMO，将手-物穿透从 30-47% 降到 1% 以下帧、物体漂浮从 10-35% 降到运输帧的至多 1%，并获得更高动作多样性。 | [arXiv 2026.12](https://arxiv.org/abs/2612.29980) |
+| [ShadowMimic: Frozen Proprioceptive Dynamics for Humanoid Motion Tracking and Structured Hardware Adaptation](https://arxiv.org/abs/2612.29589) | Enabling | — | ShadowMimic 将本体感觉全身动作跟踪器与单一冻结的本体感觉动力学预测器配对，在两个时间尺度复用——在线延迟补偿与无需动作捕捉、力矩传感器或仿真器 rollout、仅凭短机载日志的盲执行器辨识——并用辨识出的执行器配置做离线策略适配；在存在执行器与惯性不匹配时，结构化物理代理优于学习残差 MLP，但在低地面摩擦下无可见恢复；训练时仅用单队列位对世界模型条件化即可恢复世界模型与评论家联合条件化的大部分收益；在携带未建模胸部负载的实体 Unitree G1 上，用无关舞蹈日志进行盲辨识可使负载踢腿无安全停止完成，并在严重腿部增益退化下降低关节跟踪误差。 | [arXiv 2026.12](https://arxiv.org/abs/2612.29589) |
 | [URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes](https://arxiv.org/abs/2612.29055) | Enabling | — | URA 在无需反复调节仿真器的情况下，用 5-10 分钟真实 rollout 改进现有的人形动作跟踪器：先在 61 台人形机器人上预训练无特权 World-Action-Value Transformer，从本体感觉历史与机器人物理描述推断动力学，再用有限真实 rollout 标定其世界模型，并通过可微想象 rollout 同时改进自身 actor 与 GEAR-SONIC、ScaleBFM 等独立跟踪器；在健康与老化 Unitree G1 上，全部 12 种设置的留出全局跟踪误差降低 5-21%，四分钟标定使舞蹈专家误差降低 69%，仿真中还恢复了失败的空中技能并适应未见人形机器人。 | [arXiv 2026.12](https://arxiv.org/abs/2612.29055) |
 | [MOTIF: A Language-Annotated Motion Capture Dataset with Integrated Fingers](https://arxiv.org/abs/2612.28923) | Enabling | — | MOTIF 是带语言标注并融合手指动作的动作捕捉数据集，包含 7,620 个片段（65.7 小时），以 BVH、SMPL-X 与 Unitree G1 格式发布，每段动作配三条字幕，并提出用于 BVH 到 SMPL-X 转换的旋转修复与用于机器人重定向的 T 姿势续接；旋转修复将每 10 万步的错误关节跳变从 7.65 降到 2.71，T 姿势续接将平均腕部朝向误差从 8.6 度降到 1.7 度，仅用 MOTIF 训练的动作跟踪器在未见 BONES-SEED 片段上完成 98.2% 的 rollout。 | [arXiv 2026.12](https://arxiv.org/abs/2612.28923) |
 | [PMM: Physicalizing the Motion Manifold through Supervised Tracking](https://arxiv.org/abs/2612.26671) | Enabling | — | PMM 将运动学动作生成器与其跟踪策略联合训练，并通过可微动力学解码器把身体的跟踪响应作为一阶梯度返回给生成器，将其拉向物理可执行的动作流形，同时由数据目标保持保真度；往返过程让策略在共同学习的生成器上练习，相较仅用数据训练减少残余力，在平地与所有崎岖地形图上相较先生成后跟踪都将跌倒降低一个数量级，可扩展到不同身体上的四个生成器，并形成可实时运行的纯神经角色。 | [arXiv 2026.12](https://arxiv.org/abs/2612.26671)<br>[项目](https://physicalizing.github.io/) |
