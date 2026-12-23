@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **442 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **449 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,19 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-21。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-22。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video](https://arxiv.org/abs/2612.37691) | Related | — | Keep-In-Touch（KIT）在生成的人类视频中表示身体与物体及地面接触的时刻与位置，并用同一接触引导 3D 人体重建、向灵巧手人形机器人的重定向，以及通过机器人与多物体的可微世界模型进行策略学习；三个多物体任务各仅从一段生成视频学习，重定向后的手在超过 99% 的评估手部帧中满足参考邻近与穿透标准；在行李箱任务中，KIT 与 OmniRetarget 训练的策略都以 98.1% 完成递送，但复现演示抓取的比例分别为 92.5% 与 17.2%；KIT 在三个任务上取得 83.8-92.5% 成功率，每个策略平均 2.7 GPU 小时，并在真实 Unitree G1 上演示。 | [arXiv 2026.12](https://arxiv.org/abs/2612.37691)<br>[项目](https://hojjunekim.github.io/kit) |
+| [Body-of-Thought: Benchmarking Agentic Programming with Whole-body Physical Reasoning](https://arxiv.org/abs/2612.37604) | Enabling | — | Body-of-Thought 提出 BoTBench——涵盖 20 个人形任务领域、耦合空间/几何/动力学约束、非抓取操作与工具使用的基准——以及面向 Unitree G1 的模块化 ROS2 栈 BoTSys，用于研究 LLM 编码智能体如何依赖控制抽象并通过执行反馈适应；智能体能够组合强运动控制器与全身技能，并展现合成端到端控制器的潜力，但物理泛化与接触丰富交互仍具挑战，BoTSys 利用真实反馈迭代精化仿真、修订方案并重新部署以缩小物理泛化差距。 | [arXiv 2026.12](https://arxiv.org/abs/2612.37604) |
+| [CoMeBench: A Contract-Structured Benchmark for Memory-Dependent Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.36576) | Enabling | — | CoMeBench 是人形移动操作的分层基准，将原语技能形式化为契约并组合成任务图，在 G1-Dex1 机体上汇集人类监督遥操作数据，涵盖通用移动操作、记忆依赖行为与长时程执行三类共 20 个任务的 2.8k 条轨迹、40 余小时数据，并附带三视角图像、关键帧和细粒度标注；技能契约跟踪有效进展，任务指标记录首次依赖历史的决策与长时程目标完成比例，并在 Unitree G1 上对 13 种 VLA 与 WAM 策略每任务评估 10 次。 | [arXiv 2026.12](https://arxiv.org/abs/2612.36576) |
+| [SLoHa: A 4D Human Locomotion Dataset of Scene-constrained Large-object Handling via a Democratic Data Acquisition Solution](https://arxiv.org/abs/2612.36192) | Enabling | — | SLoHa 是场景约束大物体搬运数据集，不使用动捕服或物体标记，利用四台外置相机、现代重建先验与稀疏人工辅助对齐，在统一坐标系中恢复人体动作、物体几何、6D 位姿轨迹与场景约束；它包含 21.4 小时演示、涉及 152 个大物体与 435 种障碍布局，并提供场景条件基准，实验表明该数据集提升了满足约束的动作生成。 | [arXiv 2026.12](https://arxiv.org/abs/2612.36192) |
+| [MemSeek: Learning Whole-Body Search and Spatial-Memory Recall for Humanoid VLAs](https://arxiv.org/abs/2612.36166) | Related | — | MemSeek 是以地图锚定物体记忆选择当前目标的全身人形 VLA，融合以头随动颈部相机演示学习视觉搜索的视觉路径，以及学习返回所选视野外目标的门控记忆路径，并用 60 小时全身、灵巧手与颈部遥操作演示训练；给定语言指令，它能让真实 Unitree G1 在所需物体不在视野内时搬运煎锅、推洗衣篮并踢球，学习到的搜索比脚本扫描快 39.8% 找到未观测物体，记忆比 pi-0.5 快 64.2% 找到隐藏目标。 | [arXiv 2026.12](https://arxiv.org/abs/2612.36166)<br>[项目](https://dscho1234.github.io/MemSeek/) |
+| [HomeBody: A Humanoid That Explores, Remembers, and Acts on Its Own](https://arxiv.org/abs/2612.36163) | Related | — | HomeBody 通过结合现成前沿 VLM、由自主探索与重建收集的空间/语义上下文，以及按目标组合并依据执行反馈调整的可复用机器人技能，使人形机器人无需任务特定训练或人工干预即可在陌生环境中执行开放式任务；在 Unitree G1 上任务涵盖为人物取药到持续整理厨房，融合空间与语义上下文提升了任务完成度，且相较 VLA 基线更好地泛化到多样多步任务，同时提供开源平台与 VLM 任务性能/推理成本权衡分析。 | [arXiv 2026.12](https://arxiv.org/abs/2612.36163) |
+| [Design and Control of an Open-Source Biped under Intrinsic Structural Compliance](https://arxiv.org/abs/2612.35944) | Core | — | 该开源低成本 3D 打印双足机器人腿部比同类机器人更柔顺，单一线性髋-弹簧模型可统一刻画带静态变形补偿的捕获点控制器与用 PPO、APG 在弹簧刚度域随机化下训练的两个 RL 策略的柔顺性；在留出仿真中，RL 策略比需要在各刚度下调参的捕获点控制器能在更宽刚度范围行走并承受更强推力，在硬件上用弹簧模型补偿可减小运动学支撑足位置误差，捕获点控制器补偿后行走更平稳。 | [arXiv 2026.12](https://arxiv.org/abs/2612.35944) |
 | [Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots](https://arxiv.org/abs/2612.35514) | Enabling | — | SIMON 用编码智能体编写 50 Hz 全身动作程序，经物理验证器（里程计感知全局跟踪器 HERO-S）执行、诊断失败，并在不更新权重的情况下将验证过的反思、工具与技能蒸馏为可迁移上下文；它在无动作先验和行走策略的条件下从零解决 1,856 个仿真场景的 98.4%（八个组 100.0%），超过学习型行走智能体（76.5%）与局部跟踪器（56.6%），将首次操作成功率从 34.7% 提升到 77.3%，以 HERO-S 无智能体解决 89/90 个 SIMPLE 布局（在线 90/90，ATLAS 87/90），在 40 任务 HumanoidDojo 上达 48.3%，并展示真实 sim-to-real 试验与测试时 RGB-D 学习。 | [arXiv 2026.12](https://arxiv.org/abs/2612.35514) |
 | [CoLM: Controllable Generation for Text-Driven Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.35354) | Related | — | CoLM 从语言与显式物体级空间约束生成并执行人形移动操作，联合生成人形与物体动作，并支持从目标物体位姿到完整轨迹的空间控制；它通过接触引导精化将人-物交互数据重定向为人形数据构建大规模数据集，并引入作为生成与执行共享目标的交互场——一种稠密的人形-物体空间关系表示——在动作质量、语义保真、接触保持与动态可执行性上优于基线且满足空间约束，并在真实 Unitree G1 上执行多样移动操作任务。 | [arXiv 2026.12](https://arxiv.org/abs/2612.35354)<br>[项目](https://colm-humanoid.github.io/) |
 | [From Dive to Rise: Motion-Driven Humanoid Goalkeeping with Diving Saves and Whole-Body Recovery](https://arxiv.org/abs/2612.35238) | Related | — | Booster K1 人形守门系统无需动作捕捉或闭环相机即可飞身扑救手抛球、起身并交接给行走：球门后 LiDAR 结合弹道卡方检验确定出手时刻，由卡尔曼滤波预测过门点；PPO 扑救策略使用人类守门员鱼跃的对抗式动作先验，仅看 IMU、关节与预测过门点，并以随机动作延迟、手臂惯量/摩擦和 PD 增益微调，使校准延迟仿真中每 200 球失球从 21-25 降到 0-1；仅传感器 DAgger 起身策略跟随六段人类起身片段；校准延迟下 400 球失 1 球，60 次扑救-起身试验全部起身，真实机器人扑出超过 70% 的实战来球。 | [arXiv 2026.12](https://arxiv.org/abs/2612.35238) |
