@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **449 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **452 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,15 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-22。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-23。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [LatentBFM: A Latent-Predictive Behavioral Foundation Model for Zero-Shot Humanoid Whole-Body Control](https://arxiv.org/abs/2612.39159) | Enabling | — | LatentBFM 用 TD-JEPA 替代行为基础模型中的前向-后向表示，通过预测未来潜在特征联合学习状态与任务表示，并用训练与推理共享的参考度量解决松散正交约束下的潜空间非各向同性与漂移，形成带平滑奖励读出的统一零样本接口；在 29 自由度 G1 仿真中，300 个姿态目标保持 270 个（UFO-192M 为 241），以更少动作将关节跟踪误差从 8.85 度降至 8.02 度，速度 RMSE 降低 39.3%，42 项技能平均奖励提高 16.34%，深蹲深度范围提高 2.17 倍，同一冻结策略在真实 Unitree G1 上以 50 Hz 运行全部三种接口。 | [arXiv 2026.12](https://arxiv.org/abs/2612.39159) |
+| [Learning Multi-Style and Terrain-Aware Humanoid Locomotion via Adaptive Imitated Motion Primitives](https://arxiv.org/abs/2612.39146) | Core | — | AI-MP 是单阶段框架，仅用每个风格一段平地单速片段（0.9-8.4 s）即可训练覆盖 12 种行走风格的单一策略，通过调整播放速率并加入关节角残差使每段片段适应速度指令与地形；仿真中平均达到各风格标称速度的 1.89 倍（DeepMimic 为 1.42 倍），楼梯成功率 99.8% 且模仿误差更低，在没有规定播放速率的奖励下学会既为加速也为适应楼梯踏面采取短快步而提高播放速率，平坦地面匹配速度的运输成本比端到端 DRL 低 42-50%、楼梯低 18-33%，零样本部署到 Unitree G1 后以七种风格完成 42 次室外楼梯穿越中的 41 次并保持风格区分。 | [arXiv 2026.12](https://arxiv.org/abs/2612.39146) |
+| [ReTone: Adapting Joint Impedance Beneath Frozen Humanoid Motion Trackers](https://arxiv.org/abs/2612.38709) | Enabling | — | ReTone 在冻结的人形动作跟踪器之下自适应关节阻抗，在不改变目标的前提下把阻抗选择与硬件补偿分离：当动量残差上升时，tone 层提高期望增益；循环复原网络在补偿硬件前模仿对期望阻抗设上限的特权教师，使用命令参考信号与逐关节记忆把期望增益转换为增益与前馈指令；在 BodyShift（每项 15,238 个场景）的五个跟踪器上，它平均成功率 79.6%，高于原始增益（56.9%）与调优固定增益（71.2%），相较调优增益将 jerk 降低 45.3%，并在 Unitree G1 与 AgiBot X2 Ultra 上于载荷、降低增益、延迟与模拟衰弱下演示。 | [arXiv 2026.12](https://arxiv.org/abs/2612.38709)<br>[项目](https://sorenshi.github.io/retone-project-page/) |
 | [Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video](https://arxiv.org/abs/2612.37691) | Related | — | Keep-In-Touch（KIT）在生成的人类视频中表示身体与物体及地面接触的时刻与位置，并用同一接触引导 3D 人体重建、向灵巧手人形机器人的重定向，以及通过机器人与多物体的可微世界模型进行策略学习；三个多物体任务各仅从一段生成视频学习，重定向后的手在超过 99% 的评估手部帧中满足参考邻近与穿透标准；在行李箱任务中，KIT 与 OmniRetarget 训练的策略都以 98.1% 完成递送，但复现演示抓取的比例分别为 92.5% 与 17.2%；KIT 在三个任务上取得 83.8-92.5% 成功率，每个策略平均 2.7 GPU 小时，并在真实 Unitree G1 上演示。 | [arXiv 2026.12](https://arxiv.org/abs/2612.37691)<br>[项目](https://hojjunekim.github.io/kit) |
 | [Body-of-Thought: Benchmarking Agentic Programming with Whole-body Physical Reasoning](https://arxiv.org/abs/2612.37604) | Enabling | — | Body-of-Thought 提出 BoTBench——涵盖 20 个人形任务领域、耦合空间/几何/动力学约束、非抓取操作与工具使用的基准——以及面向 Unitree G1 的模块化 ROS2 栈 BoTSys，用于研究 LLM 编码智能体如何依赖控制抽象并通过执行反馈适应；智能体能够组合强运动控制器与全身技能，并展现合成端到端控制器的潜力，但物理泛化与接触丰富交互仍具挑战，BoTSys 利用真实反馈迭代精化仿真、修订方案并重新部署以缩小物理泛化差距。 | [arXiv 2026.12](https://arxiv.org/abs/2612.37604) |
 | [CoMeBench: A Contract-Structured Benchmark for Memory-Dependent Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.36576) | Enabling | — | CoMeBench 是人形移动操作的分层基准，将原语技能形式化为契约并组合成任务图，在 G1-Dex1 机体上汇集人类监督遥操作数据，涵盖通用移动操作、记忆依赖行为与长时程执行三类共 20 个任务的 2.8k 条轨迹、40 余小时数据，并附带三视角图像、关键帧和细粒度标注；技能契约跟踪有效进展，任务指标记录首次依赖历史的决策与长时程目标完成比例，并在 Unitree G1 上对 13 种 VLA 与 WAM 策略每任务评估 10 次。 | [arXiv 2026.12](https://arxiv.org/abs/2612.36576) |

@@ -4,7 +4,7 @@
 
 ![휴머노이드 보행 티저 이미지](resource/teaser.png)
 
-휴머노이드·이족 이동 기술과 관련 연구 **449편**의 핵심 방법과 결과를 연도별로 정리했습니다.
+휴머노이드·이족 이동 기술과 관련 연구 **452편**의 핵심 방법과 결과를 연도별로 정리했습니다.
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,15 @@
 
 **Scope 분류:** **Core** = 보행·달리기·발 디딤·지형 통과·균형·회복, **Enabling** = 모션 추종·리타기팅·상태 추정·데이터셋·학습/제어 방법론, **Related** = 내비게이션·이동·조작·비보행 이동·휴머노이드 이동을 평가한 범용 로봇 제어. 논문의 모든 실험이 아닌 주된 기여를 기준으로 분류합니다.
 
-확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-22.
+확인된 학회·저널은 이름과 연도만 표기하고, 워크숍(Workshop) 논문만 구분합니다. **—**는 게재처 미확인(투고·심사 중 포함)을 뜻하며, 미출판 논문이라는 의미는 아닙니다. 서지 정보 기준: 2026-12-23.
 
 ## 2026
 
 | 논문 | Scope | 학회·저널 | 핵심 한 줄 | 자료 |
 | :--- | :--- | :--- | :--- | :--- |
+| [LatentBFM: A Latent-Predictive Behavioral Foundation Model for Zero-Shot Humanoid Whole-Body Control](https://arxiv.org/abs/2612.39159) | Enabling | — | LatentBFM은 행동 파운데이션 모델의 전방-후방 표현을 TD-JEPA로 대체해 미래 잠재 특징 예측으로 상태·과제 표현을 공동 학습하고, 느슨한 정규직교성에서의 잠재 공간 비등방성·표류를 학습과 추론에 공유된 참조 메트릭으로 해결해 매끄러운 보상 판독을 갖춘 통합 제로샷 인터페이스를 만든다. 29-DoF G1 시뮬레이션에서 300개 자세 목표 중 270개를 유지(UFO-192M 241개), 더 적은 모션으로 관절 추적 오차 8.85→8.02도, 속도 RMSE 39.3% 감소, 42개 기술 평균 보상 16.34% 증가, 스쿼트 깊이 범위 2.17배를 달성하고, 동일 동결 정책이 실제 Unitree G1에서 50 Hz로 세 인터페이스 모두 실행된다. | [arXiv 2026.12](https://arxiv.org/abs/2612.39159) |
+| [Learning Multi-Style and Terrain-Aware Humanoid Locomotion via Adaptive Imitated Motion Primitives](https://arxiv.org/abs/2612.39146) | Core | — | AI-MP는 평지 단일 속도 클립(0.9~8.4초) 하나씩으로 12개 보행 스타일을 위한 단일 정책을 학습하는 단일 단계 프레임워크로, 재생 속도를 조정하고 관절각 잔차를 더해 각 클립을 속도 명령·지형에 적응시킨다. 시뮬레이션에서 각 스타일 명목 속도의 평균 1.89배(DeepMimic 1.42배)와 계단 성공률 99.8%를 더 낮은 모방 오차로 달성하고, 재생 속도를 지정하는 보상 없이도 속도를 높이고 계단 디딤면에 맞는 짧고 빠른 걸음으로 재생 속도를 올리는 법을 학습한다. 일치 속도 운송 비용이 평지 42~50%, 계단 18~33% 낮으며, Unitree G1 제로샷 배포로 7개 스타일의 야외 계단 42회 중 41회를 스타일을 구분하며 완료한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.39146) |
+| [ReTone: Adapting Joint Impedance Beneath Frozen Humanoid Motion Trackers](https://arxiv.org/abs/2612.38709) | Enabling | — | ReTone은 목표를 바꾸지 않고 임피던스 선택을 하드웨어 보상과 분리해 동결된 휴머노이드 모션 추적기 아래에서 관절 임피던스를 적응시킨다. 톤 층이 운동량 잔차가 커지면 원하는 이득을 높이고, 순환 복원 네트워크가 명령 참조 신호와 관절별 메모리로 하드웨어 보상 전에 원하는 임피던스를 상한하는 특권 교사를 모방해 이득·피드포워드 명령으로 변환한다. BodyShift(각 15,238 시나리오)의 추적기 5개에서 평균 성공률 79.6%로 원래 이득 56.9%·튜닝 고정 이득 71.2%를 앞서고 저크를 45.3% 줄이며, Unitree G1·AgiBot X2 Ultra에서 부하·낮춘 이득·지연·모의 약화 하에 시연한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.38709)<br>[프로젝트](https://sorenshi.github.io/retone-project-page/) |
 | [Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video](https://arxiv.org/abs/2612.37691) | Related | — | Keep-In-Touch(KIT)는 생성된 인간 영상에서 신체가 물체·바닥에 접촉하는 시점과 위치를 표현하고, 같은 접촉으로 3D 인간 복원, 정교 손 휴머노이드 리타기팅, 로봇과 다중 물체의 미분 가능 월드 모델을 통한 정책 학습을 안내한다. 세 다중 물체 과제를 각각 생성 영상 하나로 학습해 리타기팅된 손이 평가된 손 프레임의 99% 이상에서 참조 근접·관통 기준을 충족하고, 여행가방 과제에서 KIT와 OmniRetarget 정책 모두 98.1% 배달했지만 시연된 파지를 재현한 비율은 KIT 92.5% 대 17.2%였다. 세 과제 모두 83.8~92.5% 성공률을 정책당 2.7 GPU-시간으로 달성하고 실제 Unitree G1에서 시연한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.37691)<br>[프로젝트](https://hojjunekim.github.io/kit) |
 | [Body-of-Thought: Benchmarking Agentic Programming with Whole-body Physical Reasoning](https://arxiv.org/abs/2612.37604) | Enabling | — | Body-of-Thought는 공간·기하·동역학 제약, 비파지 조작, 도구 사용이 결합된 20개 휴머노이드 과제 도메인의 벤치마크 BoTBench와 Unitree G1용 모듈형 ROS2 스택 BoTSys를 제시해, LLM 코딩 에이전트가 제어 추상화에 어떻게 의존하고 실행 피드백으로 어떻게 적응하는지 연구한다. 에이전트는 강력한 모션 제어기와 전신 기술을 조합하고 종단간 제어기 합성에도 가능성을 보이지만 물리 일반화와 접촉 풍부 상호작용은 여전히 어렵고, BoTSys는 실제 피드백으로 시뮬레이션 정제·해 수정·재배포를 반복해 물리 일반화 격차를 좁힌다. | [arXiv 2026.12](https://arxiv.org/abs/2612.37604) |
 | [CoMeBench: A Contract-Structured Benchmark for Memory-Dependent Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.36576) | Enabling | — | CoMeBench는 원시 기술을 계약으로 정식화해 과제 그래프로 구성하는 계층적 휴머노이드 로코-매니퓰레이션 벤치마크로, G1-Dex1 구현에서 인간 감독 텔레오퍼레이션 데이터를 모아 3개 카테고리(일반 로코-매니퓰레이션, 기억 의존 행동, 장기 실행) 20개 과제의 2.8k 궤적·40시간 이상 데이터를 3시점 카메라 영상·키프레임·세밀 주석과 함께 제공한다. 스킬 계약이 유효 진행을 추적하고 과제별 측정이 첫 이력 의존 결정과 장기 목표 달성 비율을 기록하며, Unitree G1에서 VLA·WAM 정책 13종을 과제당 10회씩 평가한다. | [arXiv 2026.12](https://arxiv.org/abs/2612.36576) |
