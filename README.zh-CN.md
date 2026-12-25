@@ -4,7 +4,7 @@
 
 ![人形机器人移动预览图](resource/teaser.png)
 
-按年份整理的 **452 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
+按年份整理的 **458 篇**人形机器人及双足移动技术相关论文，每篇附有一句话概述，介绍核心方法与结果。
 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023)
 
@@ -12,12 +12,18 @@
 
 **范围分类：** **Core** = 行走、跑步、落足规划、地形穿越、平衡与恢复；**Enabling** = 动作跟踪与重定向、状态估计、数据集及学习/控制方法；**Related** = 导航、移动操作、非步行移动，以及在人形机器人移动任务上评估的通用机器人控制方法。分类依据论文的主要贡献，而非其全部实验。
 
-已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-23。
+已确认的会议与期刊条目仅标注名称和年份，研讨会（Workshop）论文单独标注。**—** 表示尚未确认发表场所（包括已投稿和审稿中的论文），并不代表未发表。书目信息截至：2026-12-24。
 
 ## 2026
 
 | 论文 | 范围 | 会议·期刊 | 一句话概述 | 资源 |
 | :--- | :--- | :--- | :--- | :--- |
+| [PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction](https://arxiv.org/abs/2612.41247) | Enabling | — | PPATO（策略先验锚定的轨迹优化）将通用行走跟踪策略加入全身轨迹优化循环，以对含人-物交互的人体动作进行物理重定向：强先验缩小了搜索空间，使求解器专注于物体处理而非保持平衡与调整姿态；重定向动作为 OMOMO 上成功率达 87.2%，并将物体跟踪误差较最强基线减半，同时每次迭代样本减半、速度快 1.4 倍；用这些更高质量动作训练的多片段搬箱策略在仿真中成功率达 89.1%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.41247) |
+| [YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations](https://arxiv.org/abs/2612.41243) | Related | — | YanLing 用机器人与其运动表面之间的接触表示每次交互，把语言请求与人类演示转化为全身人形技能：接触引导灵巧重定向、使单条演示支持多种接近方式与布局，并为物体条件控制提供目标；在 GRAB 的 47 类物体上完成 84.5% 的引导桌面回放（153/181），对 400 个布局请求通过接触感知搜索与轨迹精化生成 325 条通过独立自由基座回放的电机演示（为直接命令迁移的 6.5 倍），在 204 次配对踏板垃圾桶试验中，有物体反馈时 98.0% 将盖打开超过 1 弧度、无反馈仅 21.6%，并在实体 Unitree G1 上演示开冰箱、取罐与丢纸。 | [arXiv 2026.12](https://arxiv.org/abs/2612.41243) |
+| [AWKN-Mark: A Stage-Level Benchmark for Whole-Body Humanoid Loco-Manipulation with Real-to-Sim Validation](https://arxiv.org/abs/2612.41209) | Enabling | — | AWKN-Mark 是面向 EngineAI T800 Pro 的全身人形移动操作诊断仿真基准，包含 18 个任务、62 个评分阶段与 1,800 条遥操作演示，评估器在机器人满足阶段完成的物理标准时自动进入下一条指令；在六种方法的 4,320 次仿真试验中，在整体任务成功率相同的 61 组两两比较中有 48 组由平均阶段分数揭示出进度差异，初始条件偏移下所有方法在抓取调整与物体放置上的下降都大于接近与对齐；仿真器标定在全部四个任务上保持了真实世界排名，Awaken-HI 的仿真分数在每项任务上均与真实值相差 10 个百分点以内。 | [arXiv 2026.12](https://arxiv.org/abs/2612.41209) |
+| [Hi-H2H: Human Motion Mid-Training for Data-Efficient Humanoid Learning](https://arxiv.org/abs/2612.40758) | Enabling | — | Hi-H2H 将任务导向的人类数据作为策略预训练与真实机器人后训练之间的中间训练阶段，构建无需实体机器人即可同步采集自我中心视频、全身动作与手部动作的可穿戴系统，并研究三种动作监督接口（人类空间姿态、机器人空间关节目标、基于仿真的控制器跟踪）；机器人空间关节监督比人类空间姿态更好地改进动作预测，在两种策略骨干与五个长时程任务上，Hi-H2H 用 GR00T 达 84%、FasterWAM 达 76% 成功率，与仅用机器人训练相当，同时将真实机器人演示时间减少最多 66.7%。 | [arXiv 2026.12](https://arxiv.org/abs/2612.40758) |
+| [SteerWBC: Precise and Steerable Whole-Body Control for Humanoids](https://arxiv.org/abs/2612.40660) | Enabling | — | SteerWBC 是在精选且经物理验证的移动操作语料上用 RL 直接训练的单一掩码 Transformer 全身控制器，可执行覆盖骨盆、头、腕、踝的六个稀疏 6D 关键点的任意八种子集；命令相关监督把精度集中到被指令关键点，支撑身体负责协调、未指令手臂维持平衡，显式航向坐标系位姿误差抑制全局漂移；在 1,383 条未见测试动作（9.8 小时）上取得 7.0-7.2 mm 腕部误差（比 Anchor 1 低近 3 倍、比 ScaleBFM 低 7 倍），在夹爪与人形轨迹上保持毫米级误差，并在真实 Unitree G1 上回放其他机体的演示并作为闭环视觉运动策略的执行层。 | [arXiv 2026.12](https://arxiv.org/abs/2612.40660) |
+| [SSPARC: Stable Streaming Parallel Text-to-Motion Humanoid Robot Controller](https://arxiv.org/abs/2612.39819) | Enabling | — | SSPARC 将在线多轨语言时间线直接转化为物理可执行的人形全身动作：生成器通过部件感知因果自编码器与区间感知整流流去噪器在人形动作空间原生运行，并用根部平滑微调抑制 token 边界不连续；它以冻结生成器流增强控制器的动作库，通过可微世界模型训练含隐藏参考跌倒恢复的单一全身策略以弥合参考-控制差距；在 HumanML3D-G1 上生成器 R@3 达 0.866（真值 0.876），FID 降至 0.015、比最强机器人原生基线低 40 倍以上，仿真执行成功率 97.1% 与 95.2%、MPJPE 16.8 与 18.0 mm，并零样本迁移到 Unitree G1 实现流式多轨控制与自主跌倒恢复。 | [arXiv 2026.12](https://arxiv.org/abs/2612.39819) |
 | [LatentBFM: A Latent-Predictive Behavioral Foundation Model for Zero-Shot Humanoid Whole-Body Control](https://arxiv.org/abs/2612.39159) | Enabling | — | LatentBFM 用 TD-JEPA 替代行为基础模型中的前向-后向表示，通过预测未来潜在特征联合学习状态与任务表示，并用训练与推理共享的参考度量解决松散正交约束下的潜空间非各向同性与漂移，形成带平滑奖励读出的统一零样本接口；在 29 自由度 G1 仿真中，300 个姿态目标保持 270 个（UFO-192M 为 241），以更少动作将关节跟踪误差从 8.85 度降至 8.02 度，速度 RMSE 降低 39.3%，42 项技能平均奖励提高 16.34%，深蹲深度范围提高 2.17 倍，同一冻结策略在真实 Unitree G1 上以 50 Hz 运行全部三种接口。 | [arXiv 2026.12](https://arxiv.org/abs/2612.39159) |
 | [Learning Multi-Style and Terrain-Aware Humanoid Locomotion via Adaptive Imitated Motion Primitives](https://arxiv.org/abs/2612.39146) | Core | — | AI-MP 是单阶段框架，仅用每个风格一段平地单速片段（0.9-8.4 s）即可训练覆盖 12 种行走风格的单一策略，通过调整播放速率并加入关节角残差使每段片段适应速度指令与地形；仿真中平均达到各风格标称速度的 1.89 倍（DeepMimic 为 1.42 倍），楼梯成功率 99.8% 且模仿误差更低，在没有规定播放速率的奖励下学会既为加速也为适应楼梯踏面采取短快步而提高播放速率，平坦地面匹配速度的运输成本比端到端 DRL 低 42-50%、楼梯低 18-33%，零样本部署到 Unitree G1 后以七种风格完成 42 次室外楼梯穿越中的 41 次并保持风格区分。 | [arXiv 2026.12](https://arxiv.org/abs/2612.39146) |
 | [ReTone: Adapting Joint Impedance Beneath Frozen Humanoid Motion Trackers](https://arxiv.org/abs/2612.38709) | Enabling | — | ReTone 在冻结的人形动作跟踪器之下自适应关节阻抗，在不改变目标的前提下把阻抗选择与硬件补偿分离：当动量残差上升时，tone 层提高期望增益；循环复原网络在补偿硬件前模仿对期望阻抗设上限的特权教师，使用命令参考信号与逐关节记忆把期望增益转换为增益与前馈指令；在 BodyShift（每项 15,238 个场景）的五个跟踪器上，它平均成功率 79.6%，高于原始增益（56.9%）与调优固定增益（71.2%），相较调优增益将 jerk 降低 45.3%，并在 Unitree G1 与 AgiBot X2 Ultra 上于载荷、降低增益、延迟与模拟衰弱下演示。 | [arXiv 2026.12](https://arxiv.org/abs/2612.38709)<br>[项目](https://sorenshi.github.io/retone-project-page/) |
